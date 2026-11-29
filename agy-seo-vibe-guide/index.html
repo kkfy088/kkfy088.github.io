@@ -374,8 +374,18 @@
       border-left: 4px solid var(--growth);
       background: var(--growth-bg);
       border-radius: 8px;
-      padding: 16px 18px;
+      padding: 12px 16px;
       animation: fadeSlideIn 0.25s ease;
+    }
+    .growth-block.is-correction {
+      border-color: rgba(220, 38, 38, 0.35);
+      border-left-color: var(--danger);
+      background: rgba(220, 38, 38, 0.05);
+    }
+    .growth-block.is-evolved {
+      border-left-color: var(--accent);
+      background: var(--surface-2);
+      border-color: var(--border-strong);
     }
     .growth-block.flash {
       box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.28);
@@ -384,16 +394,35 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .growth-details { width: 100%; }
+    .growth-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      user-select: none;
+    }
+    .growth-summary::-webkit-details-marker { display: none; }
+    .growth-summary-left { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+    .growth-chevron {
+      font-size: 11px; color: var(--text-muted); margin-top: 5px;
+      transition: transform 0.15s ease; flex-shrink: 0;
+    }
+    .growth-details[open] .growth-chevron { transform: rotate(90deg); }
+    .growth-details[open] .growth-content-wrap {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-strong);
+    }
     .growth-block-head {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
       margin-bottom: 10px;
     }
     .growth-kicker {
       font-size: 11px; font-weight: 700; color: var(--growth);
-      display: flex; align-items: center; gap: 6px; margin-bottom: 3px;
+      display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap;
     }
+    .growth-block.is-correction .growth-kicker { color: var(--danger); }
+    .growth-block.is-evolved .growth-kicker { color: var(--accent); }
     .growth-q {
-      font-size: 15.5px; font-weight: 750; color: var(--text); margin: 0;
+      font-size: 14.5px; font-weight: 750; color: var(--text); margin: 0; line-height: 1.4;
     }
     .growth-body {
       font-size: 13.8px; color: var(--text-secondary);
@@ -415,6 +444,68 @@
       background: var(--surface); color: var(--text); font-family: var(--font-sans);
       font-size: 13.5px; line-height: 1.6;
     }
+
+    /* One-Click Evolve Modal */
+    .evolve-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 80; display: none; align-items: center; justify-content: center;
+      padding: 16px; backdrop-filter: blur(2px);
+    }
+    .evolve-overlay.open { display: flex; }
+    .evolve-modal {
+      width: 580px; max-width: 100%; max-height: 88vh;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 14px; box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .evolve-head {
+      padding: 15px 18px; background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .evolve-body {
+      padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+    }
+    .evolve-rules {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .evolve-rule-pill {
+      padding: 8px 10px; border-radius: 8px; background: var(--surface-2);
+      border: 1px solid var(--border); font-size: 12px; color: var(--text-secondary);
+    }
+    .evolve-rule-pill strong { display: block; color: var(--text); margin-bottom: 2px; }
+    .evolve-group {
+      border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px;
+      background: var(--surface-2);
+    }
+    .evolve-group-title {
+      font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .evolve-list {
+      margin: 0; padding-left: 18px; font-size: 12.8px; color: var(--text-secondary);
+    }
+    .evolve-list li { margin-bottom: 4px; }
+    .evolve-gh-box {
+      border: 1px dashed var(--border-strong); border-radius: 8px; padding: 10px 12px;
+      font-size: 12.5px; color: var(--text-secondary);
+    }
+    .evolve-gh-box summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    .evolve-footer {
+      padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .pending-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: var(--growth); color: #fff; font-size: 11px; font-weight: 700;
+    }
+    .pending-badge.zero { display: none; }
+    .evo-log-box {
+      margin-top: 18px; padding: 14px 16px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2); font-size: 12.5px;
+    }
+    .evo-log-box summary { cursor: pointer; font-weight: 700; color: var(--text); }
 
     /* Right Sidebar (Notes) */
     .sidebar-right {
@@ -663,8 +754,8 @@
     </div>
 
     <div class="topbar-right">
-      <button class="btn btn-growth" id="btnExportGrowthHtml" title="把所有新增正文问答与备注打包为新的单文件 HTML，可直接覆盖 GitHub">
-        <span>💾</span><span class="btn-text-hide-sm">导出成长版 HTML</span>
+      <button class="btn btn-growth" id="btnOneClickEvolve" title="把搜索记录、更正与交互问答原地迭代进当前页面（错误更正、新增不删、问答保留可折叠）">
+        <span>⚡</span><span class="btn-text-hide-sm">一键进化</span><span class="pending-badge zero" id="evolvePendingBadge">0</span>
       </button>
       <button class="btn" id="btnCopyAgyPack" title="一键复制全部提问与备注，发给 Antigravity 深度扩写">
         <span>📋</span><span class="btn-text-hide-sm">同步给 AGY</span>
@@ -707,9 +798,10 @@
       </ul>
 
       <div class="quick-filters">
-        <div class="toc-title" style="margin-top:0;">视图筛选</div>
+        <div class="toc-title" style="margin-top:0;">视图与折叠控制</div>
         <button class="btn filter-chip active" data-filter="all">📖 全部内容</button>
-        <button class="btn filter-chip" data-filter="growth-only">🌱 仅看我成长插入的内容</button>
+        <button class="btn filter-chip" data-filter="growth-only">🌱 仅看进化与问答内容</button>
+        <button class="btn filter-chip" id="btnToggleAllQa">↕ 全部折叠 / 展开问答</button>
         <button class="btn filter-chip" id="btnOpenAskFromNav" style="margin-top:4px;border-color:var(--accent);color:var(--accent);">💬 提问并匹配资料加入正文</button>
       </div>
     </aside>
@@ -725,10 +817,15 @@
             以 <strong>punmicrogroup.com</strong>（上海磐麦仪器英文站）为首个实战战场，打通「<strong>最低程度依赖 WordPress + 最大化使用 Antigravity</strong>」的现代建站、技术 SEO、内容运营与 GEO 实操体系。你在阅读中提出的每一个问题，都可以自动匹配扩展资料并<strong>直接长进正文</strong>。
           </p>
           <div class="hero-meta">
-            <span class="pill">🎯 目标站：<strong>punmicrogroup.com</strong>（注：你口述的 punmicrogoup 少了一个 r）</span>
-            <span class="pill">⚙️ 策略：<strong>WP 退居资源后台 + AGY 主导前端/SEO/运营</strong></span>
+            <span class="pill">🎯 目标站：<strong>punmicrogroup.com</strong></span>
+            <span class="pill">🧬 当前版本：<strong id="heroVersionBadge">v1.0</strong></span>
+            <span class="pill">⚙️ 原则：<strong>错误更正 · 新增不删 · 问答保留可折叠</strong></span>
             <span class="pill">⌨️ 快捷键：<strong>Cmd/Ctrl + K</strong> 唤起浮动提问</span>
           </div>
+          <details class="evo-log-box" id="evolutionLogBox" style="display:none;">
+            <summary>📜 网页原地进化日志（点击展开历史迭代记录）</summary>
+            <ul class="evolve-list" id="evolutionLogList" style="margin-top:8px;"></ul>
+          </details>
         </section>
 
         <!-- SECTION 0 -->
@@ -1140,6 +1237,7 @@ git restore .   # 或彻底回到 HEAD：git reset --hard HEAD</code></pre>
           <span id="activeSecLabel" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:175px;">0. punmicro 最小化 WP</span>
           <select class="note-tag-select" id="noteTagSelect">
             <option value="punmicro实操">punmicro实操</option>
+            <option value="错误更正">🔧 错误更正</option>
             <option value="待办">待办</option>
             <option value="待查疑问">待查疑问</option>
             <option value="灵感">灵感</option>
@@ -1224,6 +1322,83 @@ git restore .   # 或彻底回到 HEAD：git reset --hard HEAD</code></pre>
     <div class="ask-footer">
       <button class="btn btn-sm" id="btnCopyAgyPrompt" title="把这个问题复制成结构化 Prompt，发给 Antigravity 深度调研">📋 复制给 AGY 深挖</button>
       <button class="btn btn-growth" id="btnInsertToDoc" disabled>🌱 将问题与资料加入正文</button>
+    </div>
+  </div>
+
+  <!-- One-Click Evolve Modal -->
+  <div class="evolve-overlay" id="evolveOverlay" role="dialog" aria-label="一键进化引擎">
+    <div class="evolve-modal">
+      <div class="evolve-head">
+        <div class="ask-head-title">
+          <span>⚡</span>
+          <span>一键进化 · 原地迭代当前页面 (<span id="evolveVerPreview">v1.0 → v1.1</span>)</span>
+        </div>
+        <button class="btn btn-sm btn-icon" id="btnCloseEvolve" title="关闭">✕</button>
+      </div>
+
+      <div class="evolve-body">
+        <div class="evolve-rules">
+          <div class="evolve-rule-pill">
+            <strong>🔧 错误直接更正</strong>
+            标为「错误更正」的条目直接修订进对应章节
+          </div>
+          <div class="evolve-rule-pill">
+            <strong>➕ 新增只增不删</strong>
+            搜索热点与补充资料直接累加进正文，不删除原有内容
+          </div>
+          <div class="evolve-rule-pill">
+            <strong>📁 问答保留可折叠</strong>
+            所有历史提问与回答永久保留在正文，默认折叠不占版面
+          </div>
+        </div>
+
+        <div class="evolve-group">
+          <div class="evolve-group-title">
+            <span>🔎 1. 前期搜索记录（将自动匹配扩展资料新增进正文）</span>
+            <span id="evolveSearchCount" style="color:var(--accent);">0 条</span>
+          </div>
+          <ul class="evolve-list" id="evolveSearchList"></ul>
+        </div>
+
+        <div class="evolve-group">
+          <div class="evolve-group-title">
+            <span>🔧 2. 错误更正 &amp; 交互备注（更正项直接修订，实操项补充入正文）</span>
+            <span id="evolveNoteCount" style="color:var(--danger);">0 条</span>
+          </div>
+          <ul class="evolve-list" id="evolveNoteList"></ul>
+        </div>
+
+        <div class="evolve-group">
+          <div class="evolve-group-title">
+            <span>💬 3. 正文问答记录（保留全部问题与回答，进化后整理为可折叠态）</span>
+            <span id="evolveQaCount" style="color:var(--growth);">0 条</span>
+          </div>
+          <ul class="evolve-list" id="evolveQaList"></ul>
+        </div>
+
+        <details class="evolve-gh-box" id="evolveGhDetails">
+          <summary>🚀 可选：配置 GitHub Token，进化时直接原地覆盖提交到 kkfy088.github.io</summary>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:7px;">
+            <div>Token 仅保存在你本机浏览器 <code>localStorage</code>，仅直连 GitHub 官方 API 覆盖 <code>kkfy088/kkfy088.github.io/agy-seo-vibe-guide/index.html</code>：</div>
+            <input type="password" class="ask-select" id="ghPatInput" placeholder="粘贴具备 repo 权限的 GitHub Token (ghp_... / github_pat_...)" />
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--text-muted);">
+              <span id="ghPatStatus">未配置 Token（将仅在本页原地进化并自动持久化）</span>
+              <button class="btn btn-sm" id="btnClearGhPat" type="button">清除 Token</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="evolve-footer">
+        <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-secondary);cursor:pointer;">
+          <input type="checkbox" id="chkFoldAfterEvolve" checked style="accent-color:var(--accent);" />
+          进化后自动折叠历史问答
+        </label>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" id="btnRunLocalEvolve">⚡ 立即原地进化</button>
+          <button class="btn btn-growth" id="btnRunGithubEvolve">🚀 进化并直推 GitHub</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1497,8 +1672,11 @@ curl -s https://punmicrogroup.com/ | grep -i "colony" | head -n 5
       // =========================================================================
       function loadState() {
         const defaultState = {
+          version: '1.0',
           theme: 'light',
           checked: {},
+          searchHistory: [],
+          evolutionLogs: [],
           notes: [
             {
               id: 'note-welcome-1',
@@ -1506,6 +1684,7 @@ curl -s https://punmicrogroup.com/ | grep -i "colony" | head -n 5
               tag: 'punmicro实操',
               text: '本周先确认 punmicrogroup.com 是否已接入 Cloudflare，选 1 个核心菌落计数仪页面试水“路线 B”混合架构。',
               done: false,
+              evolved: false,
               createdAt: new Date().toISOString()
             }
           ],
@@ -1586,6 +1765,42 @@ curl -s https://punmicrogroup.com/ | grep -i "colony" | head -n 5
           b.textContent = '+' + c;
           b.classList.toggle('has-items', c > 0);
         });
+
+        // Version & Pending Evolution Badge
+        const verEl = document.getElementById('heroVersionBadge');
+        if (verEl) verEl.textContent = 'v' + (state.version || '1.0');
+        const pendingCount = getPendingEvolutionCounts().total;
+        const badgeEl = document.getElementById('evolvePendingBadge');
+        if (badgeEl) {
+          badgeEl.textContent = pendingCount;
+          badgeEl.classList.toggle('zero', pendingCount === 0);
+        }
+        renderEvolutionLogs();
+      }
+
+      function getPendingEvolutionCounts() {
+        const pendingSearches = (state.searchHistory || []).filter(s => !s.evolved);
+        const pendingNotes = (state.notes || []).filter(n => !n.evolved && (n.tag === '错误更正' || n.tag === 'punmicro实操' || n.tag === '灵感'));
+        const pendingQa = (state.growthItems || []).filter(g => !g.evolved);
+        return {
+          searches: pendingSearches,
+          notes: pendingNotes,
+          qa: pendingQa,
+          total: pendingSearches.length + pendingNotes.length + pendingQa.length
+        };
+      }
+
+      function renderEvolutionLogs() {
+        const box = document.getElementById('evolutionLogBox');
+        const list = document.getElementById('evolutionLogList');
+        if (!box || !list) return;
+        const logs = state.evolutionLogs || [];
+        if (!logs.length) { box.style.display = 'none'; return; }
+        box.style.display = '';
+        list.innerHTML = logs.slice(0, 12).map(l => {
+          const t = new Date(l.at).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+          return `<li><strong>v${escapeHtml(l.version)}</strong>（${t}）：${escapeHtml(l.summary)}</li>`;
+        }).join('');
       }
 
       // Checklist interactions
@@ -1652,7 +1867,7 @@ curl -s https://punmicrogroup.com/ | grep -i "colony" | head -n 5
       }
 
       // =========================================================================
-      // Growth Blocks Rendering (Inserted into Main Article Body)
+      // Growth Blocks Rendering (Inserted into Main Article Body — Collapsible)
       // =========================================================================
       function renderGrowthItems(flashId) {
         document.querySelectorAll('.growth-container').forEach(c => { c.innerHTML = ''; });
@@ -1660,29 +1875,57 @@ curl -s https://punmicrogroup.com/ | grep -i "colony" | head -n 5
           const container = document.querySelector(`.growth-container[data-growth="${item.sectionId}"]`);
           if (!container) return;
           const block = document.createElement('div');
-          block.className = 'growth-block' + (item.id === flashId ? ' flash' : '');
+          const kindClass = item.kind === 'correction'
+            ? ' is-correction'
+            : (item.evolved ? ' is-evolved' : '');
+          block.className = 'growth-block' + kindClass + (item.id === flashId ? ' flash' : '');
           block.id = 'growth-' + item.id;
           const timeStr = new Date(item.createdAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
           const refsHtml = (item.refs || []).length
             ? `<div class="growth-refs">${item.refs.map(r => `<a class="ref-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">🔗 ${escapeHtml(r.label)}</a>`).join('')}</div>`
             : '';
 
+          const kickerLabel = item.kind === 'correction'
+            ? `🔧 原文错误更正 · v${escapeHtml(item.evolvedVersion || state.version || '1.0')} · ${timeStr}`
+            : item.kind === 'search-evolve'
+              ? `🔎 搜索沉淀新增 · v${escapeHtml(item.evolvedVersion || state.version || '1.0')} · ${timeStr}`
+              : item.evolved
+                ? `⚡ 已进化归档问答（可折叠）· v${escapeHtml(item.evolvedVersion || state.version || '1.0')} · ${timeStr}`
+                : `🌱 成长扩展正文 · ${timeStr}${item.matchedCount ? ` · 已匹配 ${item.matchedCount} 份参考资料` : ''}`;
+
+          const prefix = item.kind === 'correction' ? '更正：' : (item.kind === 'search-evolve' ? '搜索扩展：' : 'Q: ');
+          const isOpen = item.collapsed ? '' : 'open';
+
           block.innerHTML = `
-            <div class="growth-block-head">
-              <div>
-                <div class="growth-kicker">🌱 成长扩展正文 · ${timeStr}${item.matchedCount ? ` · 已匹配 ${item.matchedCount} 份参考资料` : ''}</div>
-                <h4 class="growth-q">Q: ${escapeHtml(item.question)}</h4>
+            <details class="growth-details" data-details-id="${item.id}" ${isOpen}>
+              <summary class="growth-summary">
+                <div class="growth-summary-left">
+                  <span class="growth-chevron">▶</span>
+                  <div>
+                    <div class="growth-kicker">${kickerLabel}</div>
+                    <h4 class="growth-q">${prefix}${escapeHtml(item.question)}</h4>
+                  </div>
+                </div>
+                <div style="display:flex;gap:5px;flex-shrink:0;" onclick="event.stopPropagation();">
+                  <button class="btn btn-sm" data-action="edit" data-id="${item.id}">编辑/更正</button>
+                  <button class="btn btn-sm" data-action="copy-agy" data-id="${item.id}" title="复制为 Antigravity 深度扩写提示词">AGY 深挖</button>
+                </div>
+              </summary>
+              <div class="growth-content-wrap">
+                <div class="growth-body" data-body-id="${item.id}">${renderMiniMd(item.content)}</div>
+                ${refsHtml}
               </div>
-              <div style="display:flex;gap:5px;flex-shrink:0;">
-                <button class="btn btn-sm" data-action="edit" data-id="${item.id}">编辑</button>
-                <button class="btn btn-sm" data-action="copy-agy" data-id="${item.id}" title="复制为 Antigravity 深度扩写提示词">AGY 深挖</button>
-                <button class="btn btn-sm" data-action="delete" data-id="${item.id}" style="color:var(--danger);">删除</button>
-              </div>
-            </div>
-            <div class="growth-body" data-body-id="${item.id}">${renderMiniMd(item.content)}</div>
-            ${refsHtml}
+            </details>
           `;
           container.appendChild(block);
+
+          const detailsEl = block.querySelector('details');
+          if (detailsEl) {
+            detailsEl.addEventListener('toggle', () => {
+              item.collapsed = !detailsEl.open;
+              saveState();
+            });
+          }
         });
 
         applyViewFilter();
@@ -2131,8 +2374,32 @@ curl -s https://punmicrogroup.com/ | grep -i "colony" | head -n 5
 
       const searchInput = document.getElementById('globalSearch');
       const btnSearchClear = document.getElementById('btnSearchClear');
+      let searchRecordTimer = null;
+
+      function recordSearchQuery(rawQ) {
+        const q = (rawQ || '').trim();
+        if (q.length < 2) return;
+        state.searchHistory = state.searchHistory || [];
+        const exists = state.searchHistory.find(s => s.query.toLowerCase() === q.toLowerCase());
+        if (exists) {
+          exists.count = (exists.count || 1) + 1;
+          exists.lastAt = new Date().toISOString();
+        } else {
+          state.searchHistory.unshift({
+            id: 'sq-' + Date.now(),
+            query: q,
+            sectionId: activeSectionId,
+            count: 1,
+            evolved: false,
+            lastAt: new Date().toISOString()
+          });
+        }
+        saveState();
+      }
+
       searchInput.addEventListener('input', () => {
-        const q = searchInput.value.trim().toLowerCase();
+        const raw = searchInput.value.trim();
+        const q = raw.toLowerCase();
         btnSearchClear.style.display = q ? 'block' : 'none';
         sections.forEach(sec => {
           if (!q) {
@@ -2141,6 +2408,17 @@ curl -s https://punmicrogroup.com/ | grep -i "colony" | head -n 5
             sec.style.display = sec.textContent.toLowerCase().includes(q) ? '' : 'none';
           }
         });
+        clearTimeout(searchRecordTimer);
+        if (raw.length >= 2) {
+          searchRecordTimer = setTimeout(() => recordSearchQuery(raw), 900);
+        }
+      });
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && searchInput.value.trim().length >= 2) {
+          clearTimeout(searchRecordTimer);
+          recordSearchQuery(searchInput.value.trim());
+          showToast(`🔎 已记录搜索词「${searchInput.value.trim()}」，点击「一键进化」可自动匹配资料写入正文`);
+        }
       });
       btnSearchClear.addEventListener('click', () => {
         searchInput.value = '';
@@ -2148,23 +2426,258 @@ curl -s https://punmicrogroup.com/ | grep -i "colony" | head -n 5
         applyViewFilter();
       });
 
+      // Toggle All Collapsible Q&A
+      let allQaCollapsed = false;
+      document.getElementById('btnToggleAllQa').addEventListener('click', () => {
+        if (!state.growthItems.length) {
+          showToast('当前正文还没有问答记录');
+          return;
+        }
+        allQaCollapsed = !allQaCollapsed;
+        state.growthItems.forEach(item => { item.collapsed = allQaCollapsed; });
+        saveState();
+        renderGrowthItems();
+        showToast(allQaCollapsed ? '📁 已折叠全部历史问答与扩展记录' : '📂 已展开全部历史问答与扩展记录');
+      });
+
       // =========================================================================
-      // Export Grown HTML (Self-Contained) & Export Markdown / AGY Sync Pack
+      // One-Click Evolve Engine (In-Place Page Iteration + Optional Direct GitHub Push)
       // =========================================================================
-      document.getElementById('btnExportGrowthHtml').addEventListener('click', () => {
+      const GH_PAT_KEY = 'agy_seo_vibe_gh_pat_v1';
+      const GH_REPO = 'kkfy088/kkfy088.github.io';
+      const GH_FILE_PATH = 'agy-seo-vibe-guide/index.html';
+
+      const evolveOverlay = document.getElementById('evolveOverlay');
+      const ghPatInput = document.getElementById('ghPatInput');
+      const ghPatStatus = document.getElementById('ghPatStatus');
+
+      function bumpVersion(verStr) {
+        const parts = String(verStr || '1.0').split('.').map(n => parseInt(n, 10) || 0);
+        return `${parts[0] || 1}.${(parts[1] || 0) + 1}`;
+      }
+
+      function refreshGhPatUi() {
+        const saved = localStorage.getItem(GH_PAT_KEY) || '';
+        ghPatInput.value = saved;
+        ghPatStatus.textContent = saved
+          ? '已保存本机 Token，点击「进化并直推 GitHub」即可原地覆盖线上原版本'
+          : '未配置 Token（将仅在本页原地进化并自动持久化）';
+      }
+
+      ghPatInput.addEventListener('change', () => {
+        const v = ghPatInput.value.trim();
+        if (v) localStorage.setItem(GH_PAT_KEY, v);
+        else localStorage.removeItem(GH_PAT_KEY);
+        refreshGhPatUi();
+      });
+      document.getElementById('btnClearGhPat').addEventListener('click', () => {
+        localStorage.removeItem(GH_PAT_KEY);
+        refreshGhPatUi();
+        showToast('已清除本机 GitHub Token');
+      });
+
+      function openEvolveModal() {
+        const pending = getPendingEvolutionCounts();
+        const curV = state.version || '1.0';
+        const nextV = bumpVersion(curV);
+        document.getElementById('evolveVerPreview').textContent = `v${curV} → v${nextV}`;
+
+        document.getElementById('evolveSearchCount').textContent = `${pending.searches.length} 条待进化`;
+        document.getElementById('evolveSearchList').innerHTML = pending.searches.length
+          ? pending.searches.map(s => `<li>搜索词「<strong>${escapeHtml(s.query)}</strong>」→ 将自动检索扩展知识库并补充进「${escapeHtml(getSectionTitle(s.sectionId).slice(0, 16))}」</li>`).join('')
+          : '<li style="color:var(--text-muted);">暂无新的搜索词（在顶部搜索栏输入并搜索即可自动捕获）</li>';
+
+        document.getElementById('evolveNoteCount').textContent = `${pending.notes.length} 条待进化`;
+        document.getElementById('evolveNoteList').innerHTML = pending.notes.length
+          ? pending.notes.map(n => `<li><strong>[${escapeHtml(n.tag)}]</strong> ${escapeHtml(n.text)}（${n.tag === '错误更正' ? '直接更正进正文' : '增量补充进正文'}）</li>`).join('')
+          : '<li style="color:var(--text-muted);">暂无新的错误更正或实操备注</li>';
+
+        document.getElementById('evolveQaCount').textContent = `${state.growthItems.length} 条总记录（${pending.qa.length} 条新产生）`;
+        document.getElementById('evolveQaList').innerHTML = state.growthItems.length
+          ? state.growthItems.slice(-6).map(g => `<li>${g.evolved ? '📁 [已归档] ' : '🌱 [本次新增] '}Q: ${escapeHtml(g.question)}</li>`).join('')
+          : '<li style="color:var(--text-muted);">暂无正文问答记录</li>';
+
+        refreshGhPatUi();
+        evolveOverlay.classList.add('open');
+      }
+
+      function closeEvolveModal() {
+        evolveOverlay.classList.remove('open');
+      }
+
+      document.getElementById('btnOneClickEvolve').addEventListener('click', openEvolveModal);
+      document.getElementById('btnCloseEvolve').addEventListener('click', closeEvolveModal);
+      evolveOverlay.addEventListener('click', (e) => {
+        if (e.target === evolveOverlay) closeEvolveModal();
+      });
+
+      function executeInPlaceEvolution() {
+        const pending = getPendingEvolutionCounts();
+        const foldAll = document.getElementById('chkFoldAfterEvolve').checked;
+        const nextV = bumpVersion(state.version || '1.0');
+        let addedFromSearch = 0;
+        let appliedCorrections = 0;
+        let addedFromNotes = 0;
+
+        // 1. Evolve search history into additive正文 blocks (never delete existing content)
+        pending.searches.forEach(sq => {
+          const hits = matchKnowledge(sq.query);
+          const refs = [];
+          let bodyText = '';
+          if (hits.length) {
+            bodyText = hits.slice(0, 2).map(h => {
+              (h.kb.refs || []).forEach(r => { if (!refs.some(x => x.url === r.url)) refs.push(r); });
+              return `**【自动匹配资料】${h.kb.title}**\n${h.kb.body}`;
+            }).join('\n\n');
+          } else {
+            bodyText = `你曾多次检索「${sq.query}」，当前内置资料库未直接覆盖。已保留为正文增量扩展占位，点「编辑/更正」可随时补充实测结论，或点「AGY 深挖」交给 Antigravity 补全。`;
+          }
+          state.growthItems.push({
+            id: 'g-sq-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+            sectionId: sq.sectionId || 'sec-0',
+            kind: 'search-evolve',
+            question: `围绕搜索词「${sq.query}」的补充资料`,
+            content: bodyText,
+            refs,
+            matchedCount: hits.length,
+            evolved: true,
+            evolvedVersion: nextV,
+            collapsed: foldAll,
+            createdAt: new Date().toISOString()
+          });
+          sq.evolved = true;
+          addedFromSearch++;
+        });
+
+        // 2. Evolve notes: "错误更正" -> direct correction block; others -> additive supplement
+        pending.notes.forEach(note => {
+          const isCorr = note.tag === '错误更正';
+          state.growthItems.push({
+            id: 'g-nt-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+            sectionId: note.sectionId || 'sec-0',
+            kind: isCorr ? 'correction' : 'qa',
+            question: isCorr
+              ? `章节更正（${getSectionTitle(note.sectionId).slice(0, 14)}）`
+              : `[${note.tag}] ${note.text.slice(0, 36)}${note.text.length > 36 ? '...' : ''}`,
+            content: isCorr
+              ? `**已直接更正如下：**\n${note.text}`
+              : `**实战补充记录（来源：备注栏 · ${note.tag}）：**\n${note.text}`,
+            refs: [],
+            matchedCount: 0,
+            evolved: true,
+            evolvedVersion: nextV,
+            collapsed: isCorr ? false : foldAll,
+            createdAt: new Date().toISOString()
+          });
+          note.evolved = true;
+          if (isCorr) appliedCorrections++;
+          else addedFromNotes++;
+        });
+
+        // 3. Retain all existing Q&A records in place, mark evolved & fold cleanly if checked
+        let archivedQa = 0;
+        state.growthItems.forEach(item => {
+          if (!item.evolved) {
+            item.evolved = true;
+            item.evolvedVersion = nextV;
+            archivedQa++;
+          }
+          if (foldAll && item.kind !== 'correction') {
+            item.collapsed = true;
+          }
+        });
+
+        // 4. Bump version & append evolution changelog
+        state.version = nextV;
+        state.evolutionLogs = state.evolutionLogs || [];
+        const summary = `原地迭代完成：更正 ${appliedCorrections} 项，搜索自动扩充 ${addedFromSearch} 项，笔记转正文 ${addedFromNotes} 项，保留并折叠问答 ${archivedQa} 项（总保留 ${state.growthItems.length} 条）。`;
+        state.evolutionLogs.unshift({
+          version: nextV,
+          at: new Date().toISOString(),
+          summary
+        });
+
+        saveState();
+        renderGrowthItems();
+        renderNotes();
+        return { nextV, summary };
+      }
+
+      function buildSelfContainedHtml() {
         const clone = document.documentElement.cloneNode(true);
-        // Clean transient UI states in exported file
+        // Reset modal/drawer transient classes before serializing
+        clone.querySelectorAll('.evolve-overlay.open, .ask-modal.open').forEach(el => el.classList.remove('open'));
         const seedScript = clone.querySelector('#seed-state-script');
         if (seedScript) {
           seedScript.textContent = `\n    window.__SEED_STATE__ = ${JSON.stringify(state)};\n  `;
         }
-        const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'index.html';
-        a.click();
-        URL.revokeObjectURL(a.href);
-        showToast('💾 已导出成长版 index.html（含全部正文问答、备注与打卡进度）');
+        return '<!DOCTYPE html>\n' + clone.outerHTML;
+      }
+
+      document.getElementById('btnRunLocalEvolve').addEventListener('click', () => {
+        const res = executeInPlaceEvolution();
+        closeEvolveModal();
+        showToast(`⚡ 页面已原地进化至 v${res.nextV}！（错误已更正 · 新增已融入 · 问答保留可折叠）`);
+      });
+
+      document.getElementById('btnRunGithubEvolve').addEventListener('click', async () => {
+        const pat = (ghPatInput.value || localStorage.getItem(GH_PAT_KEY) || '').trim();
+        if (!pat) {
+          document.getElementById('evolveGhDetails').open = true;
+          ghPatInput.focus();
+          showToast('请先在上方展开区粘贴 GitHub Token（仅存本机）');
+          return;
+        }
+        localStorage.setItem(GH_PAT_KEY, pat);
+        refreshGhPatUi();
+
+        const btn = document.getElementById('btnRunGithubEvolve');
+        btn.disabled = true;
+        btn.textContent = '⏳ 正在进化并提交 GitHub...';
+
+        try {
+          const res = executeInPlaceEvolution();
+          const htmlStr = buildSelfContainedHtml();
+          const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE_PATH}`;
+
+          const getResp = await fetch(apiUrl, {
+            headers: { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github+json' }
+          });
+          if (!getResp.ok) throw new Error(`读取原文件失败 (${getResp.status})，请检查 Token 权限`);
+          const meta = await getResp.json();
+
+          // UTF-8 safe base64 encode
+          const bytes = new TextEncoder().encode(htmlStr);
+          let bin = '';
+          bytes.forEach(b => { bin += String.fromCharCode(b); });
+          const contentB64 = btoa(bin);
+
+          const putResp = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${pat}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: `evolve(v${res.nextV}): ${res.summary}`,
+              content: contentB64,
+              sha: meta.sha,
+              branch: 'main'
+            })
+          });
+          if (!putResp.ok) {
+            const errTxt = await putResp.text();
+            throw new Error(`提交失败 (${putResp.status}): ${errTxt.slice(0, 120)}`);
+          }
+          closeEvolveModal();
+          showToast(`🚀 已原地进化至 v${res.nextV} 并覆盖提交到 GitHub！约 1 分钟后线上生效`);
+        } catch (err) {
+          alert('GitHub 直推失败：' + err.message + '\n\n（当前页面已在本地浏览器完成原地进化保存，数据未丢失）');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🚀 进化并直推 GitHub';
+        }
       });
 
       document.getElementById('btnExportNotesMd').addEventListener('click', () => {
