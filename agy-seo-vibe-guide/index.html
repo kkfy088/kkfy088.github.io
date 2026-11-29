@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity × SEO × 网页 Vibe Coding 成长型实战手册 — punmicrogroup.com</title>
+  <meta name="description" content="面向 punmicrogroup.com（最小化 WordPress + 最大化 Antigravity）的交互式成长型学习与实战工作台：含备注栏、浮动提问与自动匹配资料插入正文。" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f1f4f7;
+      --border: #e2e6ec;
+      --border-strong: #cbd2dc;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #0f766e;
+      --accent-hover: #0d5f59;
+      --accent-soft: #e6f4f1;
+      --growth: #b45309;
+      --growth-bg: #fffbeb;
+      --growth-border: #fcd34d;
+      --danger: #dc2626;
+      --success: #15803d;
+      --code-bg: #161b22;
+      --code-text: #e6edf3;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.16);
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --nav-w: 256px;
+      --notes-w: 328px;
+      --topbar-h: 58px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --border: #2b3440;
+      --border-strong: #3d4856;
+      --text: #e6edf3;
+      --text-secondary: #adbac7;
+      --text-muted: #768390;
+      --accent: #2dd4bf;
+      --accent-hover: #14b8a6;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --growth: #fbbf24;
+      --growth-bg: rgba(251, 191, 36, 0.08);
+      --growth-border: rgba(251, 191, 36, 0.35);
+      --code-bg: #0b0e14;
+      --code-text: #e6edf3;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 40;
+      gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 15px; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-badge {
+      font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid transparent;
+    }
+    .topbar-center { flex: 1; max-width: 380px; position: relative; }
+    .search-input {
+      width: 100%; height: 34px; padding: 0 32px 0 12px;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 13px;
+      outline: none; transition: border-color 0.15s;
+    }
+    .search-input:focus { border-color: var(--accent); background: var(--surface); }
+    .search-clear {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: none; background: none; color: var(--text-muted); cursor: pointer;
+      font-size: 14px; display: none;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 33px; padding: 0 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 12.5px; font-weight: 500;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    [data-theme="dark"] .btn-primary { color: #0b1414; font-weight: 600; }
+    .btn-growth {
+      background: var(--growth-bg); color: var(--growth); border-color: var(--growth-border);
+    }
+    .btn-growth:hover { filter: brightness(0.96); }
+    .btn-sm { height: 27px; padding: 0 9px; font-size: 12px; border-radius: 6px; }
+    .btn-icon { width: 33px; padding: 0; justify-content: center; }
+
+    /* Reading Progress */
+    .read-progress {
+      position: fixed; top: var(--topbar-h); left: 0; right: 0; height: 2px;
+      background: transparent; z-index: 41;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%; background: var(--accent); transition: width 0.1s linear;
+    }
+
+    /* Layout Shell */
+    .shell {
+      display: flex;
+      padding-top: var(--topbar-h);
+      min-height: 100vh;
+    }
+
+    /* Left Sidebar (TOC) */
+    .sidebar-left {
+      position: fixed;
+      top: var(--topbar-h); bottom: 0; left: 0;
+      width: var(--nav-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 16px 14px 28px;
+      z-index: 30;
+      transition: transform 0.2s ease;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 6px; text-align: center;
+    }
+    .stat-num { font-size: 16px; font-weight: 700; color: var(--accent); line-height: 1.2; }
+    .stat-num.growth-num { color: var(--growth); }
+    .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .toc-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-muted); margin: 14px 6px 8px;
+    }
+    .toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 3px; }
+    .toc-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: 7px; text-decoration: none;
+      color: var(--text-secondary); font-size: 13px; line-height: 1.35;
+      transition: all 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-2); color: var(--text); }
+    .toc-link.active {
+      background: var(--accent-soft); color: var(--accent); font-weight: 600;
+    }
+    .toc-badge {
+      font-size: 10.5px; padding: 1px 6px; border-radius: 999px;
+      background: var(--growth-bg); color: var(--growth); border: 1px solid var(--growth-border);
+      display: none;
+    }
+    .toc-badge.has-items { display: inline-block; }
+
+    .quick-filters {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .filter-chip {
+      width: 100%; justify-content: flex-start; font-size: 12.5px;
+    }
+    .filter-chip.active {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent);
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      margin-left: var(--nav-w);
+      margin-right: var(--notes-w);
+      padding: 28px 32px 120px;
+      transition: margin 0.2s ease;
+      min-width: 0;
+    }
+    body.notes-collapsed .main { margin-right: 0; }
+    body.notes-collapsed .sidebar-right { transform: translateX(100%); }
+
+    .doc-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-kicker {
+      font-size: 12px; font-weight: 700; color: var(--accent);
+      letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .hero-title {
+      font-size: 26px; line-height: 1.28; margin: 0 0 10px; font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      margin: 0 0 16px; color: var(--text-secondary); font-size: 14.5px;
+    }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; padding: 3px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-secondary);
+    }
+    .pill strong { color: var(--text); }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 76px;
+    }
+    .section-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; border-bottom: 1px solid var(--border);
+      padding-bottom: 14px; margin-bottom: 18px;
+    }
+    .section-tag {
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
+    }
+    .section-header h2 {
+      margin: 0; font-size: 20px; line-height: 1.3; font-weight: 750;
+    }
+    .section-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    h3 {
+      font-size: 16px; font-weight: 700; margin: 22px 0 10px;
+      color: var(--text); display: flex; align-items: center; gap: 8px;
+    }
+    h4 { font-size: 14.5px; font-weight: 700; margin: 16px 0 6px; }
+    p { margin: 0 0 12px; color: var(--text-secondary); }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; color: var(--text-secondary); }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+      position: relative;
+    }
+    pre code {
+      background: transparent; border: none; padding: 0; color: inherit;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      background: var(--surface-2);
+      margin: 14px 0;
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+    .callout.warn {
+      border-left-color: var(--growth);
+      background: var(--growth-bg);
+    }
+    .callout strong { color: var(--text); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td {
+      text-align: left; padding: 10px 12px;
+      border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    th {
+      background: var(--surface-2); font-weight: 700; color: var(--text); white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Architecture SVG */
+    .diagram-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      overflow-x: auto;
+    }
+
+    /* Checklist */
+    .checklist { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface-2); cursor: pointer; transition: all 0.15s;
+    }
+    .check-item:hover { border-color: var(--accent); }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0;
+    }
+    .check-item.done { opacity: 0.72; }
+    .check-item.done .check-title { text-decoration: line-through; }
+    .check-title { font-weight: 600; color: var(--text); font-size: 13.8px; display: block; }
+    .check-sub { font-size: 12.5px; color: var(--text-muted); display: block; margin-top: 2px; }
+
+    /* Growth Container inside each Section */
+    .growth-container {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .growth-block {
+      border: 1px solid var(--growth-border);
+      border-left: 4px solid var(--growth);
+      background: var(--growth-bg);
+      border-radius: 8px;
+      padding: 16px 18px;
+      animation: fadeSlideIn 0.25s ease;
+    }
+    .growth-block.flash {
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.28);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .growth-block-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .growth-kicker {
+      font-size: 11px; font-weight: 700; color: var(--growth);
+      display: flex; align-items: center; gap: 6px; margin-bottom: 3px;
+    }
+    .growth-q {
+      font-size: 15.5px; font-weight: 750; color: var(--text); margin: 0;
+    }
+    .growth-body {
+      font-size: 13.8px; color: var(--text-secondary);
+    }
+    .growth-body p { margin-bottom: 8px; }
+    .growth-refs {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--growth-border);
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .ref-link {
+      font-size: 12px; color: var(--accent); text-decoration: none;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 3px 9px; border-radius: 6px;
+    }
+    .ref-link:hover { border-color: var(--accent); text-decoration: underline; }
+    .growth-edit-area {
+      width: 100%; min-height: 110px; margin-top: 8px; padding: 10px;
+      border-radius: 6px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text); font-family: var(--font-sans);
+      font-size: 13.5px; line-height: 1.6;
+    }
+
+    /* Right Sidebar (Notes) */
+    .sidebar-right {
+      position: fixed;
+      top: var(--topbar-h); bottom: 0; right: 0;
+      width: var(--notes-w);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      z-index: 30;
+      transition: transform 0.2s ease;
+    }
+    .notes-header {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .notes-header-top {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+    }
+    .notes-header h3 { margin: 0; font-size: 14.5px; }
+    .notes-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: var(--surface-2); padding: 3px; border-radius: 7px;
+    }
+    .notes-tab {
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 12px; font-weight: 600; padding: 5px 6px; border-radius: 5px;
+      cursor: pointer;
+    }
+    .notes-tab.active {
+      background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm);
+    }
+    .notes-composer {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .notes-composer-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; color: var(--text-muted); margin-bottom: 6px;
+    }
+    .note-tag-select {
+      font-size: 11.5px; padding: 2px 6px; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    .note-textarea {
+      width: 100%; min-height: 68px; resize: vertical;
+      padding: 8px 10px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: var(--font-sans); font-size: 13px; outline: none;
+    }
+    .note-textarea:focus { border-color: var(--accent); }
+    .notes-list {
+      flex: 1; overflow-y: auto; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .note-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 11px;
+      font-size: 13px;
+    }
+    .note-card.done { opacity: 0.65; }
+    .note-card.done .note-text { text-decoration: line-through; }
+    .note-card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; margin-bottom: 6px; font-size: 11px; color: var(--text-muted);
+    }
+    .note-tag-pill {
+      padding: 1px 6px; border-radius: 4px; font-weight: 600;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .note-text {
+      color: var(--text); white-space: pre-wrap; word-break: break-word; margin-bottom: 8px;
+    }
+    .note-card-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      border-top: 1px solid var(--border); padding-top: 7px;
+    }
+    .note-link-btn {
+      border: none; background: none; color: var(--accent); font-size: 11.5px;
+      cursor: pointer; padding: 0; font-weight: 600;
+    }
+    .note-link-btn:hover { text-decoration: underline; }
+    .note-del-btn {
+      border: none; background: none; color: var(--text-muted); font-size: 11.5px; cursor: pointer;
+    }
+    .note-del-btn:hover { color: var(--danger); }
+    .notes-footer {
+      padding: 10px 14px; border-top: 1px solid var(--border);
+      display: flex; gap: 6px; background: var(--surface);
+    }
+    .notes-footer .btn { flex: 1; justify-content: center; }
+
+    /* Floating Ask Widget */
+    .fab-ask {
+      position: fixed;
+      right: 22px; bottom: 22px;
+      z-index: 60;
+      height: 46px; padding: 0 18px;
+      border-radius: 999px;
+      background: var(--accent); color: #fff;
+      border: none; font-size: 13.5px; font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .fab-ask:hover { transform: translateY(-2px); background: var(--accent-hover); }
+    [data-theme="dark"] .fab-ask { color: #0b1414; }
+    body:not(.notes-collapsed) .fab-ask { right: calc(var(--notes-w) + 22px); }
+
+    .ask-modal {
+      position: fixed;
+      right: 22px; bottom: 78px;
+      width: 470px; max-width: calc(100vw - 28px);
+      max-height: calc(100vh - 110px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      z-index: 65;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ask-modal.open { display: flex; }
+    body:not(.notes-collapsed) .ask-modal { right: calc(var(--notes-w) + 22px); }
+
+    .ask-head {
+      padding: 13px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: move;
+      user-select: none;
+    }
+    .ask-head-title { font-weight: 750; font-size: 14px; display: flex; align-items: center; gap: 7px; }
+    .ask-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .ask-row { display: flex; flex-direction: column; gap: 5px; }
+    .ask-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .ask-select, .ask-input {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: var(--font-sans); font-size: 13.5px; outline: none;
+    }
+    .ask-input { min-height: 66px; resize: vertical; }
+    .ask-select:focus, .ask-input:focus { border-color: var(--accent); }
+    .prompt-chips {
+      display: flex; flex-wrap: wrap; gap: 5px;
+    }
+    .prompt-chip {
+      font-size: 11.5px; padding: 4px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text-secondary); cursor: pointer;
+    }
+    .prompt-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .match-results {
+      display: flex; flex-direction: column; gap: 10px;
+      border-top: 1px solid var(--border); padding-top: 12px;
+    }
+    .match-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      background: var(--surface-2);
+      font-size: 13px;
+    }
+    .match-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .match-score {
+      font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .match-card label {
+      display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--text); cursor: pointer;
+    }
+    .ask-footer {
+      padding: 11px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    /* Search Highlight */
+    mark.search-hl {
+      background: #fde047; color: #111827; padding: 0 2px; border-radius: 3px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+      background: #111827; color: #fff; padding: 9px 16px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; z-index: 90; box-shadow: var(--shadow-md);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center; padding: 24px 12px; color: var(--text-muted); font-size: 12.5px;
+    }
+
+    /* Mobile & Tablet */
+    .mobile-only { display: none; }
+    @media (max-width: 1180px) {
+      .main { margin-right: 0; padding: 22px 20px 110px; }
+      .sidebar-right { transform: translateX(100%); box-shadow: var(--shadow-lg); }
+      body.notes-open-mobile .sidebar-right { transform: translateX(0); }
+      body:not(.notes-collapsed) .fab-ask,
+      body:not(.notes-collapsed) .ask-modal { right: 18px; }
+    }
+    @media (max-width: 860px) {
+      .mobile-only { display: inline-flex; }
+      .sidebar-left { transform: translateX(-100%); box-shadow: var(--shadow-lg); }
+      body.nav-open-mobile .sidebar-left { transform: translateX(0); }
+      .main { margin-left: 0; padding: 18px 14px 110px; }
+      .topbar-center { display: none; }
+      .section-card { padding: 18px 16px; }
+      .btn-text-hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn btn-icon mobile-only" id="btnToggleNav" title="目录">☰</button>
+      <div class="brand">
+        <span>Antigravity × SEO × Vibe 实战台</span>
+        <span class="brand-badge">punmicrogroup.com</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <input type="text" class="search-input" id="globalSearch" placeholder="全文搜索关键词、命令、报错、WP 方案..." />
+      <button class="search-clear" id="btnSearchClear" title="清除">✕</button>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn btn-growth" id="btnExportGrowthHtml" title="把所有新增正文问答与备注打包为新的单文件 HTML，可直接覆盖 GitHub">
+        <span>💾</span><span class="btn-text-hide-sm">导出成长版 HTML</span>
+      </button>
+      <button class="btn" id="btnCopyAgyPack" title="一键复制全部提问与备注，发给 Antigravity 深度扩写">
+        <span>📋</span><span class="btn-text-hide-sm">同步给 AGY</span>
+      </button>
+      <button class="btn" id="btnToggleNotes" title="开关右侧备注栏">
+        <span>📝</span><span class="btn-text-hide-sm">备注栏</span>
+      </button>
+      <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色主题">◐</button>
+    </div>
+  </header>
+
+  <div class="read-progress"><div class="read-progress-bar" id="readProgressBar"></div></div>
+
+  <div class="shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar-left" id="sidebarLeft">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="statProgress">0%</div>
+          <div class="stat-label">实战打卡</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statNotes">0</div>
+          <div class="stat-label">个人备注</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num growth-num" id="statGrowth">0</div>
+          <div class="stat-label">正文成长</div>
+        </div>
+      </div>
+
+      <div class="toc-title">核心章节目录</div>
+      <ul class="toc-list" id="tocList">
+        <li><a class="toc-link active" href="#sec-0" data-sec="sec-0"><span>0. punmicro 最小化 WP 架构</span><span class="toc-badge" data-badge="sec-0">0</span></a></li>
+        <li><a class="toc-link" href="#sec-1" data-sec="sec-1"><span>1. Antigravity 工具底座</span><span class="toc-badge" data-badge="sec-1">0</span></a></li>
+        <li><a class="toc-link" href="#sec-2" data-sec="sec-2"><span>2. 网页 Vibe Coding 工程流</span><span class="toc-badge" data-badge="sec-2">0</span></a></li>
+        <li><a class="toc-link" href="#sec-3" data-sec="sec-3"><span>3. 建站→优化→运营→GEO</span><span class="toc-badge" data-badge="sec-3">0</span></a></li>
+        <li><a class="toc-link" href="#sec-4" data-sec="sec-4"><span>4. punmicro 4 周实战打卡</span><span class="toc-badge" data-badge="sec-4">0</span></a></li>
+        <li><a class="toc-link" href="#sec-5" data-sec="sec-5"><span>附录：开发常识速查手册</span><span class="toc-badge" data-badge="sec-5">0</span></a></li>
+      </ul>
+
+      <div class="quick-filters">
+        <div class="toc-title" style="margin-top:0;">视图筛选</div>
+        <button class="btn filter-chip active" data-filter="all">📖 全部内容</button>
+        <button class="btn filter-chip" data-filter="growth-only">🌱 仅看我成长插入的内容</button>
+        <button class="btn filter-chip" id="btnOpenAskFromNav" style="margin-top:4px;border-color:var(--accent);color:var(--accent);">💬 提问并匹配资料加入正文</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" id="mainContent">
+      <div class="doc-container">
+        <!-- Hero -->
+        <section class="hero-card">
+          <div class="hero-kicker">Interactive Living Playbook · 成长型知识工作台</div>
+          <h1 class="hero-title">Antigravity + SEO + 网页 Vibe Coding 完全掌握手册</h1>
+          <p class="hero-desc">
+            以 <strong>punmicrogroup.com</strong>（上海磐麦仪器英文站）为首个实战战场，打通「<strong>最低程度依赖 WordPress + 最大化使用 Antigravity</strong>」的现代建站、技术 SEO、内容运营与 GEO 实操体系。你在阅读中提出的每一个问题，都可以自动匹配扩展资料并<strong>直接长进正文</strong>。
+          </p>
+          <div class="hero-meta">
+            <span class="pill">🎯 目标站：<strong>punmicrogroup.com</strong>（注：你口述的 punmicrogoup 少了一个 r）</span>
+            <span class="pill">⚙️ 策略：<strong>WP 退居资源后台 + AGY 主导前端/SEO/运营</strong></span>
+            <span class="pill">⌨️ 快捷键：<strong>Cmd/Ctrl + K</strong> 唤起浮动提问</span>
+          </div>
+        </section>
+
+        <!-- SECTION 0 -->
+        <article class="section-card" id="sec-0" data-section-title="0. punmicrogroup.com 最小化 WP + 最大化 AGY 架构">
+          <div class="section-header">
+            <div>
+              <div class="section-tag">Chapter 00 · 实战切入点</div>
+              <h2>punmicrogroup.com 专属架构：最低依赖 WordPress，最大化 Antigravity</h2>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-sm btn-growth btn-sec-ask" data-sec="sec-0">🌱 本节提问扩充</button>
+              <button class="btn btn-sm btn-sec-note" data-sec="sec-0">📝 记备注</button>
+            </div>
+          </div>
+
+          <p>
+            对于已经在线运行在 WordPress 上的工业品独立站（<code>punmicrogroup.com</code>），最忌讳“一刀切推倒重写”导致历史 URL 断链、收录归零。正确策略是<strong>剥离 WP 拖慢 SEO 与阻碍前端自由度的部分，只保留 WP 最省心的资产，其余全部交给 Antigravity（AGY）+ Git 接管</strong>。
+          </p>
+
+          <h3>一、WP 保留清单 vs AGY 接管清单</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>能力模块</th>
+                  <th>保留在 WordPress（最小化依赖）</th>
+                  <th>彻底交给 Antigravity（最大化发挥）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>内容与媒体存储</strong></td>
+                  <td>保留媒体库（产品图/PDF Datasheet）、已有文章草稿与 WP REST API 数据源</td>
+                  <td>AGY 批量压缩图片为 WebP/AVIF、生成 alt 文本、把 PDF 参数表转成原生 HTML <code>&lt;table&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><strong>高转化核心页面</strong></td>
+                  <td>不再用 Elementor/Divi 等重型拖拽编辑器拼首页与核心产品页</td>
+                  <td>AGY 按 <code>DESIGN.md</code> + Vibe Coding 产出极速静态/SSR 落地页（首页、菌落计数仪系列页、对比选型页）</td>
+                </tr>
+                <tr>
+                  <td><strong>技术 SEO 与结构化数据</strong></td>
+                  <td>停用冗余 SEO 插件的自动生成功能，避免重复 Canonical/Schema 冲突</td>
+                  <td>AGY 用 <code>seo-d-technical</code> + <code>seo-d-implementation</code> 精确控制 TDK、JSON-LD、Sitemap、301/410</td>
+                </tr>
+                <tr>
+                  <td><strong>表单与线索收集</strong></td>
+                  <td>可继续沿用现有 WP 询盘表单或邮件投递（确保不丢线索）</td>
+                  <td>前端轻量表单直连 Webhook（推飞书 <code>lark-cli</code> / CRM）或保留 WP Endpoint</td>
+                </tr>
+                <tr>
+                  <td><strong>关键词、内容与复盘</strong></td>
+                  <td>仅作为最终发布通道之一（通过 WP REST API / WP-CLI 自动推送）</td>
+                  <td>AGY 驱动 DataForSEO + Ubersuggest 交叉验证、SEO D03–D09 产出 Brief/正文与定时复盘</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>二、三条渐进式“去 WP 重依赖”演进路线（推荐路线 B）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>路线</th>
+                  <th>架构方式</th>
+                  <th>WP 依赖度</th>
+                  <th>工程难度</th>
+                  <th>适用阶段</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>路线 A：极简 WP 外壳</strong></td>
+                  <td>保留 WP 运行，卸掉重型 Builder，AGY 本地维护极简 Block Theme / 自定义 HTML 模板，通过 Git + WP-CLI 部署</td>
+                  <td>中（40%）</td>
+                  <td>低</td>
+                  <td>第 1–2 周快速止血（修 TDK、原生表格、内链、JSON-LD）</td>
+                </tr>
+                <tr>
+                  <td><strong>路线 B：边缘分流混合架构（⭐ 推荐）</strong></td>
+                  <td>域名走 Cloudflare；<strong>首页、核心产品页、选型对比页、新专题</strong>由 AGY 用 Astro/纯 HTML 生成部署到 Cloudflare Pages/Vercel，通过 Cloudflare Workers 按路径分流；旧博客/后台留在 WP</td>
+                  <td>低（20%）</td>
+                  <td>中</td>
+                  <td><strong>punmicrogroup.com 最佳平衡点</strong>：零风险不丢旧收录，核心赚钱页享 95+ Lighthouse 与完全自由 Vibe 设计</td>
+                </tr>
+                <tr>
+                  <td><strong>路线 C：全量 Headless WP</strong></td>
+                  <td>WP 仅作内网/子域名无头 CMS（<code>cms.punmicrogroup.com</code>），Astro 构建时拉取 WP REST API 生成全站静态 HTML</td>
+                  <td>极低（10%）</td>
+                  <td>中高</td>
+                  <td>全站 URL 稳定、内容运营团队习惯在 WP 写稿后的终态</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>punmicrogroup.com 首轮实操锚点（对标 Interscience / IUL / DWS / Singer / MD）：</strong><br />
+            1. 把藏在 PDF Datasheet 里的核心参数（计数速度、皿径、分辨率、ISO 4833 / ISO 7218 合规项）全部做成<strong>服务端直出原生 HTML <code>&lt;table&gt;</code></strong>；<br />
+            2. 取消 PDF 资料强留资门槛（先公开核心参数与选型对比，提升 NavBoost 停留时长与 AI 引用率）；<br />
+            3. 控制所有核心产品页点击深度 ≤ 3，消除孤儿页与重定向链。
+          </div>
+
+          <div class="growth-container" data-growth="sec-0"></div>
+        </article>
+
+        <!-- SECTION 1 -->
+        <article class="section-card" id="sec-1" data-section-title="1. Antigravity 工具底座全掌握">
+          <div class="section-header">
+            <div>
+              <div class="section-tag">Chapter 01 · 工具底座</div>
+              <h2>彻底搞懂 Antigravity：交互原语、定制五件套与本机武器库</h2>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-sm btn-growth btn-sec-ask" data-sec="sec-1">🌱 本节提问扩充</button>
+              <button class="btn btn-sm btn-sec-note" data-sec="sec-1">📝 记备注</button>
+            </div>
+          </div>
+
+          <h3>一、四种运行形态与分工</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>形态</th><th>入口</th><th>最佳使用场景</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Antigravity 2.0 桌面端</strong></td><td>桌面 App</td><td>多任务并行、管理 Scheduled Tasks 定时任务、查看辅屏 Artifacts / 终端 / 文件变更</td></tr>
+                <tr><td><strong>Antigravity IDE</strong></td><td>独立 IDE</td><td>精修前端页面代码、逐行审阅 Git Diff 与行内 Code Lens</td></tr>
+                <tr><td><strong>Antigravity CLI (<code>agy</code>)</strong></td><td>终端运行 <code>agy</code></td><td>快速跑脚本、服务器/WP-CLI 运维、批量 SEO 作业（配置在 <code>~/.gemini/antigravity-cli/settings.json</code>）</td></tr>
+                <tr><td><strong>Python SDK</strong></td><td><code>antigravity-sdk-python</code></td><td>程序化批量调度 Agent、接入内部业务系统</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>二、决定效率上限的 3 组日常操作</h3>
+          <ul>
+            <li><strong><code>/</code> 斜杠命令</strong>：复杂任务前先 <code>/plan</code>；需求模糊先 <code>/grill-me</code> 让 Agent 反问对齐；网页交互与预览用 <code>/browser</code>；长耗时彻底攻坚用 <code>/goal</code>；周期性 SEO 巡检用 <code>/schedule</code>；上下文变重时 <code>/compact</code>；每次纠偏或跑通新流程立刻 <code>/learn</code> 固化。</li>
+            <li><strong><code>@</code> 精准引用</strong>：始终优先 <code>@文件</code>、<code>@目录</code>、<code>@规则</code>、<code>@MCP</code>，做网页视觉调整时直接拖入参考图或现网截图。</li>
+            <li><strong>Git 快照铁律</strong>：在 Settings 按项目配好沙盒与审批策略；每次让 Agent 做大改前先 <code>git commit</code>，改偏一键回退。</li>
+          </ul>
+
+          <h3>三、定制化五件套（加载优先级：项目 <code>.agents/</code> &gt; 声明 JSON &gt; 全局 <code>~/.gemini/config/</code> &gt; 内置）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>类型</th><th>位置</th><th>机制与用途</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Rules</strong></td><td><code>GEMINI.md</code> / <code>AGENTS.md</code></td><td>常驻铁律：写死项目架构、技术栈、视觉禁用项、SEO 证据与数据口径</td></tr>
+                <tr><td><strong>Skills</strong></td><td><code>skills/&lt;name&gt;/SKILL.md</code></td><td><strong>渐进式按需加载</strong>（平时仅注入简介，命中才读全文）：封装完整 SOP</td></tr>
+                <tr><td><strong>MCP Servers</strong></td><td><code>~/.gemini/config/mcp_config.json</code></td><td>直连外部工具：DataForSEO、Ubersuggest、WhyWontAI、TabAPI、Chrome DevTools、WordPress MCP</td></tr>
+                <tr><td><strong>Hooks</strong></td><td><code>hooks.json</code></td><td>生命周期自动触发：改完代码自动 lint、构建检查、死链扫描</td></tr>
+                <tr><td><strong>Plugins</strong></td><td><code>plugins/&lt;name&gt;/plugin.json</code></td><td>把 Rules + Skills + MCP 打包复用</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="growth-container" data-growth="sec-1"></div>
+        </article>
+
+        <!-- SECTION 2 -->
+        <article class="section-card" id="sec-2" data-section-title="2. 网页 Vibe Coding 工程最佳实践">
+          <div class="section-header">
+            <div>
+              <div class="section-tag">Chapter 02 · 网页 Vibe Coding</div>
+              <h2>网页 Vibe Coding 工程流：消灭“AI 模板味”，做到工业级上线</h2>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-sm btn-growth btn-sec-ask" data-sec="sec-2">🌱 本节提问扩充</button>
+              <button class="btn btn-sm btn-sec-note" data-sec="sec-2">📝 记备注</button>
+            </div>
+          </div>
+
+          <p>
+            不要只说“帮我做个高级官网”——模型默认会输出深色紫蓝渐变 + 居中 Hero + 三张等宽毛玻璃卡片。按以下 5 步工程流操作，每页都能稳定达到专业设计工作室水准：
+          </p>
+
+          <ol>
+            <li><strong>Step 1 · Brief 与 Design Read（先对齐不写代码）</strong>：明确页型（B2B 仪器产品页/对比页/落地页）、受众（实验室采购/QA 工程师）、首要转化动作（下载规格表/预约演示/询盘）、视觉参考与禁用项，让 Agent 先输出一行 <code>Reading this as: ...</code> 确认。</li>
+            <li><strong>Step 2 · 锁定 <code>DESIGN.md</code>（视觉单一事实源）</strong>：调用 <code>design-md</code> / <code>design-taste-frontend</code> 生成 <code>DESIGN.md</code>，写死色彩 token（对比度 ≥ 4.5:1）、字体层级、间距系统与三旋钮：
+              <ul>
+                <li><code>DESIGN_VARIANCE</code>（版式变化度 1–10；B2B 仪器官网推荐 <strong>5–6</strong>，稳重可信）</li>
+                <li><code>MOTION_INTENSITY</code>（动效强度 1–10；SEO 站点推荐 <strong>3–4</strong>，绝不拖累 LCP/INP）</li>
+                <li><code>VISUAL_DENSITY</code>（信息密度 1–10；产品参数/对比页推荐 <strong>5–6</strong>，首屏落地页 <strong>3–4</strong>）</li>
+              </ul>
+            </li>
+            <li><strong>Step 3 · 分块组件化生成</strong>：按 <code>Layout(含SEO Head/JSON-LD) → Hero首屏(首屏图 fetchpriority="high") → 核心参数原生表格 → 工况案例与标准背书 → FAQ与转化表单</code> 逐块打磨，每次用 <code>@DESIGN.md</code> 约束。</li>
+            <li><strong>Step 4 · Chrome DevTools MCP 四项真机验收</strong>：
+              <ul>
+                <li>桌面 <code>1440×900</code> + 手机 <code>390×844</code> 双端截图查溢出与排版；</li>
+                <li>Console 0 报错 + Network 0 个 404/500 资源；</li>
+                <li>跑 <code>lighthouse_audit</code>（SEO ≥ 95、Accessibility ≥ 95、移动端 Performance ≥ 85）；</li>
+                <li>跑 <code>a11y-debugging</code> 核对 <code>alt</code>、表单 <code>label</code>、语义标签与键盘 Tab 导航。</li>
+              </ul>
+            </li>
+            <li><strong>Step 5 · 沉淀项目 <code>AGENTS.md</code></strong>：把目录结构、构建命令、<code>DESIGN.md</code> 路径、SEO 元数据契约写入根目录，后续每次新对话零磨合。</li>
+          </ol>
+
+          <div class="growth-container" data-growth="sec-2"></div>
+        </article>
+
+        <!-- SECTION 3 -->
+        <article class="section-card" id="sec-3" data-section-title="3. 建站 → 优化 → 内容运营 → GEO 全链路">
+          <div class="section-header">
+            <div>
+              <div class="section-tag">Chapter 03 · SEO D10 全链路</div>
+              <h2>建站 → 技术优化 → 内容运营 → GEO（对齐本机 SEO D01–D09）</h2>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-sm btn-growth btn-sec-ask" data-sec="sec-3">🌱 本节提问扩充</button>
+              <button class="btn btn-sm btn-sec-note" data-sec="sec-3">📝 记备注</button>
+            </div>
+          </div>
+
+          <!-- Clean Inline SVG Architecture Flow -->
+          <div class="diagram-box" aria-label="SEO D10 全链路流程图">
+            <svg viewBox="0 0 760 220" width="100%" style="max-width:760px;display:block;margin:0 auto;font-family:var(--font-sans);">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                </marker>
+              </defs>
+              <!-- Row 1 -->
+              <rect x="8" y="18" width="132" height="58" rx="8" fill="#e6f4f1" stroke="#0f766e" stroke-width="1.5"/>
+              <text x="74" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">D01 基线与目标</text>
+              <text x="74" y="60" text-anchor="middle" font-size="10.5" fill="#374151">GSC / GA4 / 竞品</text>
+
+              <line x1="140" y1="47" x2="170" y2="47" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <rect x="174" y="18" width="148" height="58" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+              <text x="248" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">Vibe 建站 + D02 技术</text>
+              <text x="248" y="60" text-anchor="middle" font-size="10.5" fill="#4b5563">SSG/SSR · Schema · CWV</text>
+
+              <line x1="322" y1="47" x2="352" y2="47" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <rect x="356" y="18" width="160" height="58" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+              <text x="436" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">D03 机会 + D04 地图</text>
+              <text x="436" y="60" text-anchor="middle" font-size="10.5" fill="#4b5563">DFS+Ubersuggest · Hub/Spoke</text>
+
+              <line x1="516" y1="47" x2="546" y2="47" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <rect x="550" y="18" width="198" height="58" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+              <text x="649" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">D05 内容 + D06 实施</text>
+              <text x="649" y="60" text-anchor="middle" font-size="10.5" fill="#78350f">Brief → 正文 → 验收回退</text>
+
+              <!-- Down connector -->
+              <path d="M 649 76 L 649 112 L 106 112 L 106 138" fill="none" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+              <line x1="376" y1="112" x2="376" y2="138" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+              <line x1="649" y1="112" x2="649" y2="138" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <!-- Row 2 -->
+              <rect x="18" y="142" width="180" height="58" rx="8" fill="#ffffff" stroke="#cbd2dc" stroke-width="1.5"/>
+              <text x="108" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">D07 权威与外链</text>
+              <text x="108" y="184" text-anchor="middle" font-size="10.5" fill="#4b5563">外链缺口 · 品牌实体 · CITE</text>
+
+              <rect x="286" y="142" width="180" height="58" rx="8" fill="#ffffff" stroke="#cbd2dc" stroke-width="1.5"/>
+              <text x="376" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">D08 AI 可见度 (GEO)</text>
+              <text x="376" y="184" text-anchor="middle" font-size="10.5" fill="#4b5563">WhyWontAI · 爬虫 · 引用观测</text>
+
+              <rect x="556" y="142" width="190" height="58" rx="8" fill="#e6f4f1" stroke="#0f766e" stroke-width="1.5"/>
+              <text x="651" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">D09 复盘与定时监控</text>
+              <text x="651" y="184" text-anchor="middle" font-size="10.5" fill="#374151">GSC 对照 · /schedule 巡检</text>
+            </svg>
+          </div>
+
+          <h3>阶段执行要点与硬指标</h3>
+          <ul>
+            <li><strong>D01 基线（<code>seo-d-baseline</code>）</strong>：锁死域名变体（HTTPS + 统一 www/非www）、市场语言、GSC + GA4 第一方数据与 5 个真实搜索竞品。</li>
+            <li><strong>D02 技术底线（<code>seo-d-technical</code>）</strong>：必须 SSR/SSG 直出完整 HTML；独立 TDK 与自引用 Canonical；唯一 <code>H1</code>；<code>sitemap.xml</code> 只含 200 规范页；CWV 目标 <strong>LCP ≤ 2.5s / INP ≤ 200ms / CLS ≤ 0.1</strong>；部署真实事实 JSON-LD（<code>Organization</code> / <code>Product</code> / <code>BreadcrumbList</code> / <code>FAQPage</code>）。</li>
+            <li><strong>D03 挖词与交叉验证（<code>seo-d-opportunities</code>）</strong>：<strong>DataForSEO 主源 + Ubersuggest 交叉验证</strong>，差异 &gt;10% 必须标注说明；严格区分商业/对比/信息意图，杜绝把商业词写成科普博客。</li>
+            <li><strong>D04 页面地图（<code>seo-d-content-map</code>）</strong>：按 SERP 重合度聚类，一簇一页防关键词蚕食；建立 Hub（品类总览）+ Spoke（应用场景/标准/型号对比）互链结构，点击深度 ≤ 3。</li>
+            <li><strong>D05–D06 内容与实施（<code>seo-d-content</code> / <code>seo-d-implementation</code>）</strong>：先出 Brief 再写正文；前 100 字直给结论；用实测数字、国际标准号（如 ISO 4833）和原生对比表替代空话；上线前必须留回退点并核验索引指令（防止测试期 <code>noindex</code> 带上线）。</li>
+            <li><strong>D07–D09 权威、GEO 与复盘</strong>：用 <code>whywontai</code> 检查 AI 搜索爬虫（<code>OAI-SearchBot</code> / <code>PerplexityBot</code> / <code>Claude-SearchBot</code>）；上线 4–8 周后按 GSC 指标调优（高展示低点击改 Title/Description；排名 11–20 位补强内容证据与内链），并用 <code>/schedule</code> 设定期巡检。</li>
+          </ul>
+
+          <div class="growth-container" data-growth="sec-3"></div>
+        </article>
+
+        <!-- SECTION 4 -->
+        <article class="section-card" id="sec-4" data-section-title="4. punmicrogroup.com 4 周实战打卡表">
+          <div class="section-header">
+            <div>
+              <div class="section-tag">Chapter 04 · 4 周可验证打卡</div>
+              <h2>punmicrogroup.com 4 周实战路线图（可勾选，自动保存进度）</h2>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-sm btn-growth btn-sec-ask" data-sec="sec-4">🌱 本节提问扩充</button>
+              <button class="btn btn-sm btn-sec-note" data-sec="sec-4">📝 记备注</button>
+            </div>
+          </div>
+
+          <h3>第 1 周：工程底盘与 WP 边界切割</h3>
+          <ul class="checklist" data-week="1">
+            <li class="check-item" data-check-id="w1-1"><input type="checkbox" /><div><span class="check-title">建立 punmicro 根目录 <code>AGENTS.md</code> 与 <code>DESIGN.md</code></span><span class="check-sub">写清 WP 保留范围、AGY 代码规范、品牌色与 B2B 实验室仪器视觉基调</span></div></li>
+            <li class="check-item" data-check-id="w1-2"><input type="checkbox" /><div><span class="check-title">梳理现网 22 个核心 URL 清单与 WP 插件瘦身评估</span><span class="check-sub">标出哪些页面改由 AGY 静态/SSR 接管，哪些旧文章留在 WP</span></div></li>
+            <li class="check-item" data-check-id="w1-3"><input type="checkbox" /><div><span class="check-title">验证 Cloudflare 域名代理与 GitHub → Cloudflare Pages 自动部署链路</span><span class="check-sub">验收：push 代码后 2 分钟内自动产出预览链接</span></div></li>
+            <li class="check-item" data-check-id="w1-4"><input type="checkbox" /><div><span class="check-title">完成 <code>seo-d-baseline</code> 盘点并核验 GSC / GA4 权限</span><span class="check-sub">留存首月展示、点击、索引页数与核心词基线</span></div></li>
+          </ul>
+
+          <h3>第 2 周：核心赚钱页 Vibe 重构与技术 SEO 满分</h3>
+          <ul class="checklist" data-week="2">
+            <li class="check-item" data-check-id="w2-1"><input type="checkbox" /><div><span class="check-title">用 Vibe Coding 流程重构首页与 1 个主推产品页（如全自动菌落计数仪）</span><span class="check-sub">将 PDF 参数表转为原生 HTML <code>&lt;table&gt;</code>，并降级 Datasheet 留资门槛</span></div></li>
+            <li class="check-item" data-check-id="w2-2"><input type="checkbox" /><div><span class="check-title">模板层写死 TDK、Canonical、BreadcrumbList 与 Product JSON-LD</span><span class="check-sub">用 View Page Source 确认源码直出，零 JS 依赖</span></div></li>
+            <li class="check-item" data-check-id="w2-3"><input type="checkbox" /><div><span class="check-title">用 Chrome DevTools MCP 跑双端截图 + Lighthouse + 无障碍验收</span><span class="check-sub">达标线：SEO ≥ 95、Accessibility ≥ 95、移动端 Performance ≥ 85</span></div></li>
+            <li class="check-item" data-check-id="w2-4"><input type="checkbox" /><div><span class="check-title">通过 Cloudflare Workers 路由分流灰度上线首个 AGY 接管页面</span><span class="check-sub">保持原 URL 100% 不变，核验状态码 200 且无重定向链</span></div></li>
+          </ul>
+
+          <h3>第 3 周：数据挖词、内容地图与首批内容上线</h3>
+          <ul class="checklist" data-week="3">
+            <li class="check-item" data-check-id="w3-1"><input type="checkbox" /><div><span class="check-title">运行 <code>seo-d-opportunities</code>（DataForSEO + Ubersuggest 交叉验证）</span><span class="check-sub">锁定 1 个高转化核心主题簇，标注两数据源差异 &gt;10% 的词</span></div></li>
+            <li class="check-item" data-check-id="w3-2"><input type="checkbox" /><div><span class="check-title">运行 <code>seo-d-content-map</code> 产出 Hub + 3 篇 Spoke 页面地图与内链方案</span><span class="check-sub">覆盖选型对比、ISO 标准工况与排错指南，消除关键词蚕食</span></div></li>
+            <li class="check-item" data-check-id="w3-3"><input type="checkbox" /><div><span class="check-title">运行 <code>seo-d-content</code> 先审 Brief 再成稿，补足独家实测数据与图片</span><span class="check-sub">前 100 字直给结论，拒绝通用 AI 空话</span></div></li>
+            <li class="check-item" data-check-id="w3-4"><input type="checkbox" /><div><span class="check-title">运行 <code>seo-d-implementation</code> 上线并完成 GSC URL 检查与收录提交</span><span class="check-sub">记录变更日志（日期、URL、改动摘要）供下月复盘</span></div></li>
+          </ul>
+
+          <h3>第 4 周：权威外链、GEO 与自动化巡检</h3>
+          <ul class="checklist" data-week="4">
+            <li class="check-item" data-check-id="w4-1"><input type="checkbox" /><div><span class="check-title">运行 <code>seo-d-authority</code> 对标 Interscience / IUL 梳理外链与目录缺口</span><span class="check-sub">列出首批 10 个高可行性行业目录、合作伙伴与技术资源外链目标</span></div></li>
+            <li class="check-item" data-check-id="w4-2"><input type="checkbox" /><div><span class="check-title">用 <code>whywontai</code> + <code>seo-d-ai-visibility</code> 检查 AI 爬虫与品牌引用</span><span class="check-sub">确保 <code>robots.txt</code> 放行 AI 检索爬虫，用 10 个买家问题测试引用表现</span></div></li>
+            <li class="check-item" data-check-id="w4-3"><input type="checkbox" /><div><span class="check-title">用 Antigravity <code>/schedule</code> 建立每周死链、索引与排名复盘任务</span><span class="check-sub">自动对照基线输出增量变化与待优化列表</span></div></li>
+            <li class="check-item" data-check-id="w4-4"><input type="checkbox" /><div><span class="check-title">用 <code>/learn</code> 将本次改造 SOP 沉淀为个人专属 Skill</span><span class="check-sub">形成后续批量改造其余 20+ 页面的标准流水线</span></div></li>
+          </ul>
+
+          <div class="growth-container" data-growth="sec-4"></div>
+        </article>
+
+        <!-- SECTION 5 (APPENDIX) -->
+        <article class="section-card" id="sec-5" data-section-title="附录：建站与 SEO 必懂开发常识速查">
+          <div class="section-header">
+            <div>
+              <div class="section-tag">Appendix · 开发常识速查</div>
+              <h2>建站、排障与 SEO 必须掌握的 5 组底层开发常识</h2>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-sm btn-growth btn-sec-ask" data-sec="sec-5">🌱 本节提问扩充</button>
+              <button class="btn btn-sm btn-sec-note" data-sec="sec-5">📝 记备注</button>
+            </div>
+          </div>
+
+          <h3>A. 网络、DNS 与 HTTP 状态码</h3>
+          <ul>
+            <li><strong>DNS 四大常用记录</strong>：<code>A/AAAA</code>（域名→IP）、<code>CNAME</code>（子域名→目标域名）、<code>TXT</code>（GSC 验证与邮件 SPF/DKIM）、<code>MX</code>（企业邮箱）。改解析前把 TTL 调低到 300s。</li>
+            <li><strong>状态码速记</strong>：<code>200</code> 正常；<code>301</code> 永久重定向（传 SEO 权重）；<code>302/307</code> 临时跳转（勿用于永久改链）；<code>404/410</code> 页面不存在（<code>410</code> 退索引更快）；<code>429</code> 限流；<code>5xx</code> 服务端故障（持续出现会掉收录）。<strong>禁止 <code>A → B → C</code> 重定向链</strong>。</li>
+          </ul>
+
+          <h3>B. 四种前端渲染模式对比（选错直接毁 SEO）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>模式</th><th>核心原理</th><th>首屏速度</th><th>SEO 友好度</th><th>典型场景</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>CSR</strong></td><td>返回空壳 HTML，靠浏览器执行 JS 拼页面</td><td>慢</td><td><strong>差</strong></td><td>登录后后台系统（勿用于官网 SEO）</td></tr>
+                <tr><td><strong>SSG</strong></td><td>构建时预先生成纯 HTML，CDN 边缘直出</td><td><strong>极快</strong></td><td><strong>极佳</strong></td><td>官网、产品页、文档、博客（Astro / Next.js）</td></tr>
+                <tr><td><strong>SSR</strong></td><td>每次请求服务端实时渲染完整 HTML</td><td>快</td><td><strong>极佳</strong></td><td>动态库存/报价页、多条件筛选页</td></tr>
+                <tr><td><strong>ISR</strong></td><td>默认 SSG，到期后台静默增量重建单页</td><td><strong>极快</strong></td><td><strong>极佳</strong></td><td>数千页以上程序化 SEO 站</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>C. Git 最小保命命令与密钥安全</h3>
+          <pre><code># 每次让 Antigravity 大改前先存快照
+git add -A &amp;&amp; git commit -m "snapshot before hero redesign"
+
+# 开分支实验，主分支永远保持可上线
+git checkout -b feat/product-table-ssr
+
+# 改乱了一键回退到上次提交
+git restore .   # 或彻底回到 HEAD：git reset --hard HEAD</code></pre>
+          <ul>
+            <li><strong>密钥底线</strong>：API Key / WP Application Password 放 <code>.env.local</code> 并加入 <code>.gitignore</code>，严禁硬编码；<code>NEXT_PUBLIC_*</code> / <code>VITE_*</code> 前缀会暴露给浏览器，禁止放私密凭据。</li>
+            <li><strong>开发 vs 生产</strong>：<code>npm run dev</code> 不能测真实性能；跑 Lighthouse 与上线验收必须先 <code>npm run build</code>。</li>
+          </ul>
+
+          <h3>D. <code>robots.txt</code> vs <code>noindex</code>（最高频 SEO 踩坑）</h3>
+          <div class="callout warn">
+            <strong>常见误区：</strong>在 <code>robots.txt</code> 里写 <code>Disallow: /private/</code> 只会阻止 Google 抓取，<strong>不会把已收录页面从索引中删除</strong>。真正要让页面不进索引，必须<strong>允许抓取</strong>，同时在 HTML 返回 <code>&lt;meta name="robots" content="noindex"&gt;</code> 或 HTTP 头 <code>X-Robots-Tag: noindex</code>。
+          </div>
+
+          <h3>E. 排错四板斧</h3>
+          <ol>
+            <li><strong>Terminal 报错</strong>：构建失败、缺依赖、TS 类型错、端口冲突（<code>EADDRINUSE</code>），把完整红字直接贴给 AGY。</li>
+            <li><strong>DevTools → Console</strong>：页面白屏或按钮没反应，90% 在这里有具体文件与行号。</li>
+            <li><strong>DevTools → Network</strong>：图裂了、接口 401/403/404/500、CORS 跨域被拦，点开看 Request/Response。</li>
+            <li><strong>View Page Source（查看网页源代码）</strong>：检 SEO 必须看原始源码，不要只看 Elements；如果在源码里搜不到核心标题与参数表格，说明掉进了 CSR 坑。</li>
+          </ol>
+
+          <div class="growth-container" data-growth="sec-5"></div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Right Notes Sidebar -->
+    <aside class="sidebar-right" id="sidebarRight">
+      <div class="notes-header">
+        <div class="notes-header-top">
+          <h3>📝 个人备注栏</h3>
+          <button class="btn btn-sm btn-icon" id="btnCloseNotes" title="收起备注栏">✕</button>
+        </div>
+        <div class="notes-tabs">
+          <button class="notes-tab active" data-notes-scope="current">当前章节</button>
+          <button class="notes-tab" data-notes-scope="all">全部备注 (<span id="allNotesCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="notes-composer">
+        <div class="notes-composer-meta">
+          <span id="activeSecLabel" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:175px;">0. punmicro 最小化 WP</span>
+          <select class="note-tag-select" id="noteTagSelect">
+            <option value="punmicro实操">punmicro实操</option>
+            <option value="待办">待办</option>
+            <option value="待查疑问">待查疑问</option>
+            <option value="灵感">灵感</option>
+          </select>
+        </div>
+        <textarea class="note-textarea" id="noteInput" placeholder="记录阅读想法、punmicro 改造待办或疑问（Cmd/Ctrl+Enter 保存）..."></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:7px;">
+          <button class="btn btn-sm" id="btnNoteToAsk" title="把输入内容直接发送到浮动提问窗匹配资料">🔎 直接提问</button>
+          <button class="btn btn-sm btn-primary" id="btnSaveNote">保存备注</button>
+        </div>
+      </div>
+
+      <div class="notes-list" id="notesList"></div>
+
+      <div class="notes-footer">
+        <button class="btn btn-sm" id="btnExportNotesMd">导出备注 MD</button>
+        <button class="btn btn-sm btn-growth" id="btnOpenAskFromNotes">💬 浮动提问</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating Ask Button -->
+  <button class="fab-ask" id="fabAsk">
+    <span>💬</span>
+    <span>提问 · 匹配资料加入正文</span>
+  </button>
+
+  <!-- Floating Ask Window -->
+  <div class="ask-modal" id="askModal" role="dialog" aria-label="浮动提问与正文成长窗口">
+    <div class="ask-head" id="askModalHead">
+      <div class="ask-head-title">
+        <span>🌱</span>
+        <span>浮动提问窗 · 自动匹配资料并融入正文</span>
+      </div>
+      <button class="btn btn-sm btn-icon" id="btnCloseAsk" title="关闭">✕</button>
+    </div>
+
+    <div class="ask-body">
+      <div class="ask-row">
+        <label class="ask-label" for="askTargetSec">插入到哪个章节正文：</label>
+        <select class="ask-select" id="askTargetSec">
+          <option value="sec-0">0. punmicrogroup.com 最小化 WP + 最大化 AGY</option>
+          <option value="sec-1">1. Antigravity 工具底座全掌握</option>
+          <option value="sec-2">2. 网页 Vibe Coding 工程最佳实践</option>
+          <option value="sec-3">3. 建站 → 优化 → 内容运营 → GEO 全链路</option>
+          <option value="sec-4">4. punmicrogroup.com 4 周实战打卡表</option>
+          <option value="sec-5">附录：建站与 SEO 必懂开发常识速查</option>
+        </select>
+      </div>
+
+      <div class="ask-row">
+        <label class="ask-label" for="askQuestionInput">输入你的问题（支持中文/英文术语，自动匹配扩展资料）：</label>
+        <textarea class="ask-input" id="askQuestionInput" placeholder="例如：Cloudflare Workers 怎么把 punmicrogroup.com 的首页和产品页分流到 Astro，同时保留 WP 博客？"></textarea>
+      </div>
+
+      <div class="prompt-chips" id="promptChips">
+        <button class="prompt-chip" data-q="Cloudflare Workers 怎么把 punmicro 的产品页分流到静态站，同时保留 WP 博客？">⚡ Cloudflare 路由分流 WP</button>
+        <button class="prompt-chip" data-q="如何通过 WP REST API 或 WP-CLI 让 Antigravity 最小化操作 WordPress？">🔌 WP REST API / WP-CLI</button>
+        <button class="prompt-chip" data-q="punmicro 菌落计数仪产品页的原生表格、JSON-LD 和 PDF Datasheet 怎么改造？">🧪 产品页表格与 Schema</button>
+        <button class="prompt-chip" data-q="怎么用 SEO D10 配合 DataForSEO 和 Ubersuggest 跑第一轮关键词与内容地图？">📊 SEO D10 实操命令</button>
+        <button class="prompt-chip" data-q="Lighthouse 移动端性能分低（LCP/INP/CLS）怎么快速定位和修复？">🚀 CWV 性能排障</button>
+        <button class="prompt-chip" data-q="怎么配置 robots.txt 放行 AI 爬虫并提升 GEO 引用率？">🤖 GEO 与 AI 爬虫</button>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" id="btnMatchKnowledge" style="flex:1;justify-content:center;">🔎 检索并匹配更多资料</button>
+      </div>
+
+      <!-- Matched Results Preview -->
+      <div class="match-results" id="matchResults" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="ask-label" id="matchSummaryLabel">已匹配相关扩展资料（勾选要一起写入正文的卡片）：</span>
+        </div>
+        <div id="matchCardsContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div class="ask-row" style="margin-top:4px;">
+          <label class="ask-label" for="askExtraNote">补充你自己的理解或实测记录（可选，会一起写入正文）：</label>
+          <textarea class="ask-input" id="askExtraNote" style="min-height:48px;" placeholder="例如：我已确认 punmicro 域名在 Cloudflare，本周先拿全自动菌落计数仪页面试水..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="ask-footer">
+      <button class="btn btn-sm" id="btnCopyAgyPrompt" title="把这个问题复制成结构化 Prompt，发给 Antigravity 深度调研">📋 复制给 AGY 深挖</button>
+      <button class="btn btn-growth" id="btnInsertToDoc" disabled>🌱 将问题与资料加入正文</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Seed State (used when exporting a self-contained "grown" HTML) -->
+  <script id="seed-state-script">
+    window.__SEED_STATE__ = null;
+  </script>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'agy_seo_vibe_punmicro_v1';
+
+      // =========================================================================
+      // Built-in Rich Knowledge Base for Instant Frontend Matching & Growth
+      // =========================================================================
+      const KNOWLEDGE_BASE = [
+        {
+          id: 'kb-cf-worker-split',
+          title: 'Cloudflare Workers 路径分流方案：核心页走 AGY 静态站，旧站留 WP',
+          tags: ['cloudflare', 'worker', '分流', 'wp', 'wordpress', 'astro', '混合架构', '路由', 'punmicro', '最小化', '静态'],
+          summary: '在不改变 punmicrogroup.com 任何历史 URL 的前提下，把高转化首页/产品页/对比页路由到 AGY 托管的 Cloudflare Pages（极速 SSG），其余路径透明回源到现有 WordPress。',
+          body: `**为什么这是 punmicrogroup.com 最稳的“去 WP 化”第一步？**
+- URL 100% 不变，零 301 权重损耗，不影响旧博客与 WP 后台登录（\`/wp-admin/\` 照常回源 WP）。
+- 核心赚钱页（首页、产品系列页、型号详情页）彻底摆脱 WP 插件和 Page Builder 拖累，TTFB 降到 100ms 内，Lighthouse 轻松 95+。
+
+**最小可运行 Cloudflare Worker 分流脚本示例：**
+\`\`\`js
+const AGY_STATIC_ORIGIN = 'https://punmicro-front.pages.dev';
+const STATIC_PREFIXES = ['/', '/products/', '/colony-counter/', '/compare/'];
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const hitStatic = STATIC_PREFIXES.some(p =>
+      p === '/' ? url.pathname === '/' : url.pathname.startsWith(p)
+    );
+    if (hitStatic) {
+      const target = new URL(url.pathname + url.search, AGY_STATIC_ORIGIN);
+      return fetch(target, request);
+    }
+    return fetch(request); // 其余路径自动回源原 WordPress
+  }
+};
+\`\`\`
+**上线验收三步**：1) 先仅放行 1 个新页面测试；2) 用 \`curl -I https://punmicrogroup.com/目标页\` 确认返回 \`200 OK\` 且无跳转链；3) 检查 WP 后台 \`/wp-admin/\` 与表单提交正常。`,
+          refs: [
+            { label: 'Cloudflare Workers Routing 官方文档', url: 'https://developers.cloudflare.com/workers/configuration/routing/' },
+            { label: 'Astro 静态站点部署到 Cloudflare Pages', url: 'https://docs.astro.build/en/guides/deploy/cloudflare/' }
+          ]
+        },
+        {
+          id: 'kb-wp-rest-cli',
+          title: '用 WP REST API + WP-CLI 让 Antigravity 最小化接管 WordPress',
+          tags: ['wp', 'wordpress', 'rest', 'api', 'wp-cli', 'headless', '后台', '插件', '瘦身', '发布', '媒体'],
+          summary: '把 WordPress 当成“内容数据库 + 媒体库”，所有批量改 TDK、拉取旧文章、发新文章、清缓存都由 Antigravity 通过脚本完成，告别手动点后台。',
+          body: `**两种最省心的 AGY 接管 WP 通道：**
+1. **WP REST API（远程无登录操作）**：在 WP 后台「用户 → 应用程序密码」生成一个 Application Password 存入本地 \`.env.local\`，AGY 即可直接拉取全站文章/页面 JSON、上传图片或发布草稿。
+2. **WP-CLI（SSH 直连批量运维）**：适合导出旧内容、清缓存、禁用冗余插件、批量替换死链。
+
+\`\`\`bash
+# 1. 通过 WP REST API 拉取已发布页面清单（供 SEO 盘点或迁移到 Astro）
+curl -s "https://punmicrogroup.com/wp-json/wp/v2/pages?per_page=100&_fields=id,slug,link,title,modified" | jq .
+
+# 2. WP-CLI 查看当前拖慢站点的活跃插件与 autoload 选项体积
+wp plugin list --status=active
+wp db query "SELECT SUM(LENGTH(option_value)) AS autoload_bytes FROM wp_options WHERE autoload='yes';"
+\`\`\`
+**WP 瘦身底线**：只留安全/缓存/必要表单插件；凡是能用 30 行 HTML/CSS/JS 写死的功能（如表格、FAQ 折叠、面包屑、JSON-LD），一律不装插件。`,
+          refs: [
+            { label: 'WordPress REST API Handbook', url: 'https://developer.wordpress.org/rest-api/' },
+            { label: 'WP-CLI Commands Reference', url: 'https://developer.wordpress.org/cli/commands/' }
+          ]
+        },
+        {
+          id: 'kb-punmicro-product-table',
+          title: 'punmicro 产品页改造：原生 HTML 表格 + Product Schema + Datasheet 降门槛',
+          tags: ['punmicro', '表格', 'table', 'datasheet', 'pdf', 'schema', 'json-ld', '产品页', '菌落', 'interscience', 'iul'],
+          summary: '工业仪器买家和 Google/AI 爬虫最看重可直接对比的硬参数。把锁在 PDF 里的规格搬进原生 HTML <table> 并配齐 Product JSON-LD，是逼近 Interscience 标杆的最大单点杠杆。',
+          body: `**为什么不能只放 PDF Datasheet？**
+- 买家在手机端不愿下载 PDF；Google 和 Perplexity/ChatGPT 抽取原生 HTML \`<table>\` 的准确度远高于扫描/多栏 PDF。
+- 取消“留邮箱才能看规格表”的强门槛，能显著提升页面停留时长（NavBoost 信号），把留资口留给“申请样机测试 / 获取定制报价 / 下载完整 IQ-OQ 文档”。
+
+**标准服务端直出模板要点：**
+1. **原生语义表格**：必须使用 \`<thead>\` / \`<tbody>\` / \`<th scope="row">\`，显式写出单位与国际标准（如 \`ISO 4833\`、\`ISO 7218\`、\`0.05 mm\` 分辨率、\`50–150 mm\` 培养皿兼容）。
+2. **JSON-LD 仅填页面可见事实**：
+\`\`\`html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Punmicro Automatic Colony Counter",
+  "brand": { "@type": "Brand", "name": "Punmicro" },
+  "category": "Laboratory Colony Counter",
+  "description": "High-resolution automatic colony counter compliant with ISO 4833 and ISO 7218.",
+  "url": "https://punmicrogroup.com/products/automatic-colony-counter/"
+}
+<\/script>
+\`\`\``,
+          refs: [
+            { label: 'Google Product Structured Data 指南', url: 'https://developers.google.com/search/docs/appearance/structured-data/product' },
+            { label: 'Punmicro 本地监控看板', url: 'https://kkfy088.github.io/punmicro/seo-dashboard/' }
+          ]
+        },
+        {
+          id: 'kb-seo-d10-workflow',
+          title: 'SEO D10 套件实战口令：DataForSEO + Ubersuggest 交叉验证与分阶段调用',
+          tags: ['seo', 'd10', 'dataforseo', 'ubersuggest', '关键词', '挖词', '内容地图', 'brief', '交叉验证', 'd01', 'd03', 'd04', 'd05'],
+          summary: '不必每次串跑 10 个阶段。按当前目标直接点名对应 D01–D09 技能，并强制执行 DataForSEO 主源 + Ubersuggest 交叉验证（差异 >10% 标出）。',
+          body: `**发给 Antigravity 的标准阶段调用示例：**
+- **做基线**：\`请按 seo-d-baseline 为 punmicrogroup.com 建立英文市场基线，输出 01-baseline.md\`
+- **挖词与竞品缺口**：\`请按 seo-d-opportunities 围绕 automatic colony counter 跑 DataForSEO 主源并用 Ubersuggest 交叉验证，差异 >10% 单独标注，对比 interscience.com 与 iul-instruments.com\`
+- **聚类与地图**：\`基于 03-opportunities.csv 运行 seo-d-content-map，按 SERP 重合度聚类并输出 Hub/Spoke 内链方案\`
+- **先 Brief 后正文**：\`按 seo-d-content 先输出 automatic colony counter vs manual counting 的页面 Brief，我确认后再写英文正文\`
+
+**每阶段必检产物**：原始数据表（CSV）+ 证据标注（实测 / 推断 / 假设）+ MD/HTML 完整存档（默认落盘在工作区 \`seo-runs/\`）。`,
+          refs: [
+            { label: 'Google SEO 入门官方指南', url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide' }
+          ]
+        },
+        {
+          id: 'kb-cwv-lighthouse',
+          title: 'Core Web Vitals (LCP / INP / CLS) 快速定位与修复清单',
+          tags: ['cwv', 'lcp', 'inp', 'cls', 'lighthouse', '性能', '速度', '图片', '字体', '移动端', 'devtools'],
+          summary: '移动端性能分低 80% 由首屏大图未优化、第三方脚本阻塞主线程、图片未写宽高导致偏移引起。',
+          body: `**三项核心指标的精准止血方案：**
+1. **LCP > 2.5s（最大内容绘制慢）**：
+   - 首屏 Hero 图转 WebP/AVIF（控制在 150KB 内），显式加 \`fetchpriority="high"\`，**绝不加 \`loading="lazy"\`**。
+   - 减少服务端 TTFB（用 SSG 静态直出或 Cloudflare 边缘缓存 HTML）。
+   - 字体文件自托管（WOFF2）并配 \`font-display: swap\`。
+2. **INP > 200ms（点击卡顿）**：
+   - 卸载无用追踪脚本、聊天挂件与重型动画库；把非首屏脚本延后加载（\`defer\`）。
+3. **CLS > 0.1（画面跳动）**：
+   - 所有 \`<img>\`、\`<video>\`、\`<iframe>\` 必须写死 \`width\` 和 \`height\` 或 CSS \`aspect-ratio\` 占位。
+
+**在 Antigravity 里直接验收**：运行 \`npm run build\` 启动生产预览后，对 Agent 说：“用 chrome-devtools MCP 对 localhost 跑 \`lighthouse_audit\`，列出所有拖慢 LCP 和 CLS 的具体元素并直接修复”。`,
+          refs: [
+            { label: 'Web.dev Optimize LCP', url: 'https://web.dev/articles/optimize-lcp' },
+            { label: 'Web.dev Optimize INP', url: 'https://web.dev/articles/optimize-inp' },
+            { label: 'Web.dev Optimize CLS', url: 'https://web.dev/articles/optimize-cls' }
+          ]
+        },
+        {
+          id: 'kb-geo-ai-crawlers',
+          title: 'GEO（AI 搜索可见度）与 robots.txt 爬虫放行策略',
+          tags: ['geo', 'aeo', 'ai', '爬虫', 'robots', 'whywontai', 'chatgpt', 'perplexity', 'claude', '引用', '可见度'],
+          summary: '区分为“实时搜索展示”服务的 AI 爬虫与“模型训练”爬虫；用 WhyWontAI MCP 实测并构建容易被 AI 摘录的事实段落。',
+          body: `**1. 先检查 \`robots.txt\` 不要误封搜索型 AI 爬虫：**
+\`\`\`txt
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://punmicrogroup.com/sitemap.xml
+\`\`\`
+*(若不想被用于底层模型训练，可单独控制 \`GPTBot\` / \`CCBot\` / \`Google-Extended\`，但不影响搜索引用)*
+
+**2. 提升被 AI 引用概率的 4 个正文写法（基于 GEO 实证）：**
+- 每篇核心页开头用 40–60 词给出**直接定义或直接结论**（AI 极易整段引用）。
+- 给出**带单位、带工况、带日期/标准号**的具体数字（如 “Counts 0.05 mm colonies on 90 mm Petri dishes in under 1 second per ISO 4833-1”）。
+- 用原生 HTML 表格做型号/竞品客观参数对比。
+- 用本机 \`whywontai\` MCP 运行 \`check_robots\` 与 \`scan_site\`，再用 10 个真实买家采购问题定期观测品牌提及率。`,
+          refs: [
+            { label: 'OpenAI Crawlers 官方说明', url: 'https://platform.openai.com/docs/bots' },
+            { label: 'Google AI Features and Your Website', url: 'https://developers.google.com/search/docs/appearance/ai-features' }
+          ]
+        },
+        {
+          id: 'kb-vibe-anti-slop',
+          title: 'Vibe Coding 防翻车指南：如何写出不带“AI 廉价味”的工业 B2B 页面',
+          tags: ['vibe', 'design', '设计', '前端', 'css', 'tailwind', 'ai味', 'design.md', 'hallmark', 'typography'],
+          summary: '先锁 DESIGN.md 与三旋钮，再分块生成；B2B 实验室仪器站的核心质感来自“精密排版 + 留白 + 真实数据图表”，而不是炫酷黑底发光。',
+          body: `**B2B 精密仪器站（如 punmicrogroup.com）推荐视觉配方：**
+- **背景与对比**：高明度纯白/极浅灰冷色调（传达实验室洁净感），主强调色选 1 个高信任工业蓝/深青绿，点缀色不超过 1 个。
+- **字体**：标题用几何无衬线（如 Plus Jakarta Sans / Inter），技术参数与表格数字用等宽字体（\`tabular-nums\` 对齐小数点！）。
+- **明确禁用项（写进 \`AGENTS.md\`）**：禁用紫蓝霓虹渐变、禁用无意义漂浮粒子动画、禁用 3 列等宽空洞图标卡片、禁用假客户头像。
+- **让 Agent 一次做对的提示词结构**：\`@DESIGN.md 请按 design-taste-frontend 生成产品对比区块，VARIANCE=5 / MOTION=3 / DENSITY=6，使用原生 HTML table 展示 4 款型号参数，完成后用 chrome-devtools 截 1440px 与 390px 图验收。\` `,
+          refs: [
+            { label: 'WCAG 颜色对比度检查', url: 'https://webaim.org/resources/contrastchecker/' }
+          ]
+        },
+        {
+          id: 'kb-agy-rules-skills',
+          title: 'Antigravity 进阶：什么时候写 Rule，什么时候写 Skill，什么时候写 Hook？',
+          tags: ['antigravity', 'agy', 'rule', 'skill', 'hook', 'mcp', 'agents.md', 'gemini.md', '定制', '插件'],
+          summary: '放错地方会导致上下文爆炸或规则不触发。用一句口诀区分：常驻约束写 Rule，多步流程写 Skill，强制门禁写 Hook，外部数据接 MCP。',
+          body: `**四者分工决策表：**
+- **Rule（\`AGENTS.md\` / \`GEMINI.md\`）**：每次对话都必须遵守的短规则（建议控制在 100 行内），例如项目目录约定、品牌规范、禁止项。
+- **Skill（\`.agents/skills/<name>/SKILL.md\`）**：超过 3 步的专项 SOP（如“把产品 PDF 转成静态产品页并跑完 SEO 检查”），平时不占上下文，触发才读取。
+- **Hook（\`hooks.json\`）**：不依赖模型自觉的硬性自动化（如每次编辑 HTML/TS 后自动跑 lint 或检查断链）。
+- **MCP（\`mcp_config.json\`）**：需要调用外部实时 API、数据库或浏览器时使用。
+
+**最快沉淀方式**：每次你在对话里教完 Agent 一套完美流程，直接输入 \`/learn\`，让它自动总结写入规则或技能文件。`,
+          refs: [
+            { label: 'Antigravity Docs Index (llms.txt)', url: 'https://antigravity.google/llms.txt' },
+            { label: 'Antigravity Skills 文档', url: 'https://antigravity.google/docs/skills.md' }
+          ]
+        },
+        {
+          id: 'kb-robots-noindex-canonical',
+          title: '索引控制三剑客：robots.txt、noindex 与 Canonical 的冲突排查',
+          tags: ['robots', 'noindex', 'canonical', '收录', '索引', 'gsc', '重定向', '301', '410', '重复内容'],
+          summary: '收录异常 70% 源于三者互相打架。记住铁律：想删索引别拦抓取，想合并权重用 301 或 Canonical，绝不同时加 noindex + canonical 指向他页。',
+          body: `**高频排雷清单：**
+1. **想让某页彻底退出 Google 索引**：允许 \`robots.txt\` 抓取 + 页面返回 \`<meta name="robots" content="noindex">\`（或直接返回 \`410 Gone\`）。
+2. **参数 URL 重复（如 \`?utm_source=...\` 或筛选页）**：每个页面都输出指向自身纯净 URL 的自引用 \`<link rel="canonical" href="https://punmicrogroup.com/products/x/">\`。
+3. **绝对禁止的冲突组合**：不要在 A 页同时写 \`noindex\` 和 \`canonical -> B\`，信号互相矛盾会导致 Google 随机忽略其一。
+4. **验证命令**：
+\`\`\`bash
+curl -sL https://punmicrogroup.com/ | grep -iE "canonical|robots|<title>|<h1"
+\`\`\``,
+          refs: [
+            { label: 'Google Consolidate Duplicate URLs', url: 'https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls' },
+            { label: 'Google Block Search Indexing with noindex', url: 'https://developers.google.com/search/docs/crawling-indexing/block-indexing' }
+          ]
+        },
+        {
+          id: 'kb-git-deploy-basics',
+          title: 'Git 协作、分支回退与 GitHub Pages / Cloudflare Pages 零成本部署',
+          tags: ['git', 'github', 'pages', '部署', '回退', '分支', 'commit', '冲突', 'vercel', 'env', '环境变量'],
+          summary: '把网页代码放进 Git 仓库并开启自动部署，是最大化使用 Antigravity 的安全带——随时敢大改，1 秒能回滚。',
+          body: `**日常最安全的 4 步工作流：**
+\`\`\`bash
+# 1. 拉取最新代码并切新分支
+git pull origin main
+git checkout -b feat/update-homepage
+
+# 2. 让 Antigravity 修改并本地验收通过后提交
+git add -A
+git commit -m "feat: rebuild homepage with native spec table"
+
+# 3. 推送分支触发 Preview 预览链接，真机确认无误后合并回 main
+git push -u origin feat/update-homepage
+\`\`\`
+**救命场景**：
+- 刚推送完发现线上坏了：\`git revert HEAD && git push\`（安全生成一条反向提交，不破坏历史）。
+- 本地改崩了还没 commit：\`git checkout -- .\` 直接还原工作区。`,
+          refs: [
+            { label: 'GitHub Pages 官方文档', url: 'https://docs.github.com/en/pages' },
+            { label: 'Cloudflare Pages 入门', url: 'https://developers.cloudflare.com/pages/get-started/' }
+          ]
+        },
+        {
+          id: 'kb-rendering-seo',
+          title: '为什么 CSR 容易毁 SEO？30 秒自检页面是否服务端直出',
+          tags: ['csr', 'ssr', 'ssg', 'isr', '渲染', 'hydration', 'html', '源码', 'spa', 'react', 'astro', 'next'],
+          summary: 'Googlebot 抓取分两波：第一波只看原始 HTML，第二波才排队渲染 JS。重要内容不在原始 HTML 里，收录延迟且极易漏收。',
+          body: `**30 秒自检法（不靠猜）：**
+1. 在浏览器打开目标页，右键点 **“查看网页源代码 (View Page Source)”**（注意不是“检查 Elements”）。
+2. 按 \`Cmd/Ctrl + F\` 搜索你的 H1 标题、核心型号名和参数表格里的数字。
+3. **搜得到** = 服务端直出（SSG/SSR/WP 服务端渲染），健康；**搜不到，只看到一个 \`<div id="root"></div>\`** = 纯 CSR，必须立刻切到 Astro SSG 或 Next.js SSR/SSG。
+
+**命令行一键抽检：**
+\`\`\`bash
+curl -s https://punmicrogroup.com/ | grep -i "colony" | head -n 5
+\`\`\``,
+          refs: [
+            { label: 'Google Understand JavaScript SEO Basics', url: 'https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics' }
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // State Management (with Seed Hydration + localStorage Persistence)
+      // =========================================================================
+      function loadState() {
+        const defaultState = {
+          theme: 'light',
+          checked: {},
+          notes: [
+            {
+              id: 'note-welcome-1',
+              sectionId: 'sec-0',
+              tag: 'punmicro实操',
+              text: '本周先确认 punmicrogroup.com 是否已接入 Cloudflare，选 1 个核心菌落计数仪页面试水“路线 B”混合架构。',
+              done: false,
+              createdAt: new Date().toISOString()
+            }
+          ],
+          growthItems: []
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return Object.assign({}, defaultState, parsed);
+          }
+        } catch (e) {}
+        if (window.__SEED_STATE__) {
+          return Object.assign({}, defaultState, window.__SEED_STATE__);
+        }
+        return defaultState;
+      }
+
+      let state = loadState();
+      let activeSectionId = 'sec-0';
+      let notesScope = 'current';
+      let currentFilter = 'all';
+      let lastMatchedCards = [];
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        updateStats();
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      // =========================================================================
+      // Theme
+      // =========================================================================
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme || 'light');
+      }
+      applyTheme();
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      // =========================================================================
+      // Stats & Progress
+      // =========================================================================
+      function updateStats() {
+        const allChecks = document.querySelectorAll('.check-item[data-check-id]');
+        let doneCount = 0;
+        allChecks.forEach(item => {
+          const id = item.dataset.checkId;
+          const isDone = !!state.checked[id];
+          item.classList.toggle('done', isDone);
+          const cb = item.querySelector('input[type="checkbox"]');
+          if (cb) cb.checked = isDone;
+          if (isDone) doneCount++;
+        });
+        const pct = allChecks.length ? Math.round((doneCount / allChecks.length) * 100) : 0;
+        document.getElementById('statProgress').textContent = pct + '%';
+        document.getElementById('statNotes').textContent = state.notes.length;
+        document.getElementById('allNotesCount').textContent = state.notes.length;
+        document.getElementById('statGrowth').textContent = state.growthItems.length;
+
+        // Per-section growth badges in TOC
+        const counts = {};
+        state.growthItems.forEach(g => { counts[g.sectionId] = (counts[g.sectionId] || 0) + 1; });
+        document.querySelectorAll('.toc-badge').forEach(b => {
+          const c = counts[b.dataset.badge] || 0;
+          b.textContent = '+' + c;
+          b.classList.toggle('has-items', c > 0);
+        });
+      }
+
+      // Checklist interactions
+      document.querySelectorAll('.check-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          const cb = item.querySelector('input[type="checkbox"]');
+          if (e.target !== cb) cb.checked = !cb.checked;
+          state.checked[item.dataset.checkId] = cb.checked;
+          saveState();
+        });
+      });
+
+      // =========================================================================
+      // Simple Markdown Renderer for Growth Cards
+      // =========================================================================
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function renderMiniMd(md) {
+        const codeBlocks = [];
+        let text = String(md || '').replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
+          const idx = codeBlocks.length;
+          codeBlocks.push(`<pre><code>${escapeHtml(code.trimEnd())}</code></pre>`);
+          return `%%CODEBLOCK_${idx}%%`;
+        });
+        text = escapeHtml(text);
+        text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+        text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+        const lines = text.split('\n');
+        let html = '';
+        let inList = false;
+        lines.forEach(line => {
+          const t = line.trim();
+          if (!t) {
+            if (inList) { html += '</ul>'; inList = false; }
+            return;
+          }
+          if (/^%%CODEBLOCK_(\d+)%%$/.test(t)) {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += t;
+            return;
+          }
+          if (/^[-*]\s+/.test(t)) {
+            if (!inList) { html += '<ul>'; inList = true; }
+            html += `<li>${t.replace(/^[-*]\s+/, '')}</li>`;
+          } else if (/^\d+\.\s+/.test(t)) {
+            if (!inList) { html += '<ul>'; inList = true; }
+            html += `<li>${t}</li>`;
+          } else {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += `<p>${t}</p>`;
+          }
+        });
+        if (inList) html += '</ul>';
+        codeBlocks.forEach((blk, idx) => {
+          html = html.replace(`%%CODEBLOCK_${idx}%%`, blk);
+        });
+        return html;
+      }
+
+      // =========================================================================
+      // Growth Blocks Rendering (Inserted into Main Article Body)
+      // =========================================================================
+      function renderGrowthItems(flashId) {
+        document.querySelectorAll('.growth-container').forEach(c => { c.innerHTML = ''; });
+        state.growthItems.forEach(item => {
+          const container = document.querySelector(`.growth-container[data-growth="${item.sectionId}"]`);
+          if (!container) return;
+          const block = document.createElement('div');
+          block.className = 'growth-block' + (item.id === flashId ? ' flash' : '');
+          block.id = 'growth-' + item.id;
+          const timeStr = new Date(item.createdAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+          const refsHtml = (item.refs || []).length
+            ? `<div class="growth-refs">${item.refs.map(r => `<a class="ref-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">🔗 ${escapeHtml(r.label)}</a>`).join('')}</div>`
+            : '';
+
+          block.innerHTML = `
+            <div class="growth-block-head">
+              <div>
+                <div class="growth-kicker">🌱 成长扩展正文 · ${timeStr}${item.matchedCount ? ` · 已匹配 ${item.matchedCount} 份参考资料` : ''}</div>
+                <h4 class="growth-q">Q: ${escapeHtml(item.question)}</h4>
+              </div>
+              <div style="display:flex;gap:5px;flex-shrink:0;">
+                <button class="btn btn-sm" data-action="edit" data-id="${item.id}">编辑</button>
+                <button class="btn btn-sm" data-action="copy-agy" data-id="${item.id}" title="复制为 Antigravity 深度扩写提示词">AGY 深挖</button>
+                <button class="btn btn-sm" data-action="delete" data-id="${item.id}" style="color:var(--danger);">删除</button>
+              </div>
+            </div>
+            <div class="growth-body" data-body-id="${item.id}">${renderMiniMd(item.content)}</div>
+            ${refsHtml}
+          `;
+          container.appendChild(block);
+        });
+
+        applyViewFilter();
+        updateStats();
+
+        if (flashId) {
+          const target = document.getElementById('growth-' + flashId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => target.classList.remove('flash'), 2200);
+          }
+        }
+      }
+
+      document.getElementById('mainContent').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const item = state.growthItems.find(x => x.id === id);
+        if (!item) return;
+
+        if (action === 'delete') {
+          if (!confirm('确定从正文中移除这条成长问答吗？')) return;
+          state.growthItems = state.growthItems.filter(x => x.id !== id);
+          saveState();
+          renderGrowthItems();
+          showToast('已从正文移除');
+        } else if (action === 'copy-agy') {
+          const secTitle = getSectionTitle(item.sectionId);
+          const prompt = `我正在阅读《Antigravity × SEO × Vibe 实战手册》的「${secTitle}」，针对 punmicrogroup.com 提出以下问题，请结合真实工具与最新资料深度扩写，并可直接更新到我的 kkfy088.github.io/agy-seo-vibe-guide/index.html：\n\n问题：${item.question}\n\n当前已有笔记/资料：\n${item.content}`;
+          navigator.clipboard.writeText(prompt).then(() => showToast('已复制 AGY 深度扩写指令'));
+        } else if (action === 'edit') {
+          const bodyEl = document.querySelector(`[data-body-id="${id}"]`);
+          if (!bodyEl) return;
+          if (bodyEl.querySelector('textarea')) return;
+          bodyEl.innerHTML = `
+            <textarea class="growth-edit-area">${escapeHtml(item.content)}</textarea>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button class="btn btn-sm btn-primary" data-save-edit="${id}">保存修改</button>
+              <button class="btn btn-sm" data-cancel-edit="${id}">取消</button>
+            </div>
+          `;
+        }
+      });
+
+      document.getElementById('mainContent').addEventListener('click', (e) => {
+        const saveBtn = e.target.closest('[data-save-edit]');
+        if (saveBtn) {
+          const id = saveBtn.dataset.saveEdit;
+          const item = state.growthItems.find(x => x.id === id);
+          const ta = document.querySelector(`[data-body-id="${id}"] textarea`);
+          if (item && ta) {
+            item.content = ta.value.trim();
+            saveState();
+            renderGrowthItems();
+            showToast('正文成长内容已更新');
+          }
+        }
+        const cancelBtn = e.target.closest('[data-cancel-edit]');
+        if (cancelBtn) renderGrowthItems();
+      });
+
+      // =========================================================================
+      // Notes Sidebar Logic
+      // =========================================================================
+      function getSectionTitle(secId) {
+        const el = document.getElementById(secId);
+        return el ? (el.dataset.sectionTitle || secId) : secId;
+      }
+
+      function renderNotes() {
+        const list = document.getElementById('notesList');
+        const filtered = notesScope === 'current'
+          ? state.notes.filter(n => n.sectionId === activeSectionId)
+          : state.notes;
+
+        if (!filtered.length) {
+          list.innerHTML = `<div class="empty-state">${notesScope === 'current' ? '当前章节暂无备注，在上方输入即可随手记录。' : '还没有任何备注。'}</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(n => {
+          const t = new Date(n.createdAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+          const secShort = getSectionTitle(n.sectionId).slice(0, 14);
+          return `
+            <div class="note-card ${n.done ? 'done' : ''}" data-note-id="${n.id}">
+              <div class="note-card-top">
+                <span class="note-tag-pill">${escapeHtml(n.tag)}</span>
+                <span>${escapeHtml(secShort)} · ${t}</span>
+              </div>
+              <div class="note-text">${escapeHtml(n.text)}</div>
+              <div class="note-card-actions">
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <button class="note-link-btn" data-note-act="toggle">${n.done ? '↩ 恢复' : '✓ 完成'}</button>
+                  <button class="note-link-btn" data-note-act="to-ask">🌱 匹配资料入正文</button>
+                  ${notesScope === 'all' ? `<button class="note-link-btn" data-note-act="jump">定位</button>` : ''}
+                </div>
+                <button class="note-del-btn" data-note-act="del">删除</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function addNote() {
+        const ta = document.getElementById('noteInput');
+        const text = ta.value.trim();
+        if (!text) { showToast('请输入备注内容'); return; }
+        const tag = document.getElementById('noteTagSelect').value;
+        state.notes.unshift({
+          id: 'n-' + Date.now(),
+          sectionId: activeSectionId,
+          tag,
+          text,
+          done: false,
+          createdAt: new Date().toISOString()
+        });
+        ta.value = '';
+        saveState();
+        renderNotes();
+        showToast('备注已保存');
+      }
+
+      document.getElementById('btnSaveNote').addEventListener('click', addNote);
+      document.getElementById('noteInput').addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') addNote();
+      });
+
+      document.getElementById('btnNoteToAsk').addEventListener('click', () => {
+        const text = document.getElementById('noteInput').value.trim();
+        openAskModal(activeSectionId, text);
+      });
+
+      document.querySelectorAll('.notes-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.notes-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          notesScope = tab.dataset.notesScope;
+          renderNotes();
+        });
+      });
+
+      document.getElementById('notesList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-note-act]');
+        if (!btn) return;
+        const card = btn.closest('.note-card');
+        const id = card.dataset.noteId;
+        const note = state.notes.find(n => n.id === id);
+        if (!note) return;
+        const act = btn.dataset.noteAct;
+        if (act === 'del') {
+          state.notes = state.notes.filter(n => n.id !== id);
+          saveState();
+          renderNotes();
+        } else if (act === 'toggle') {
+          note.done = !note.done;
+          saveState();
+          renderNotes();
+        } else if (act === 'jump') {
+          const el = document.getElementById(note.sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else if (act === 'to-ask') {
+          openAskModal(note.sectionId, note.text, true);
+        }
+      });
+
+      // Toggle notes sidebar
+      function toggleNotesSidebar(forceOpen) {
+        if (window.innerWidth <= 1180) {
+          document.body.classList.toggle('notes-open-mobile', forceOpen);
+        } else {
+          if (forceOpen === true) document.body.classList.remove('notes-collapsed');
+          else document.body.classList.toggle('notes-collapsed');
+        }
+      }
+      document.getElementById('btnToggleNotes').addEventListener('click', () => toggleNotesSidebar());
+      document.getElementById('btnCloseNotes').addEventListener('click', () => {
+        if (window.innerWidth <= 1180) document.body.classList.remove('notes-open-mobile');
+        else document.body.classList.add('notes-collapsed');
+      });
+
+      // Section header quick buttons
+      document.querySelectorAll('.btn-sec-note').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setActiveSection(btn.dataset.sec);
+          toggleNotesSidebar(true);
+          document.getElementById('noteInput').focus();
+        });
+      });
+      document.querySelectorAll('.btn-sec-ask').forEach(btn => {
+        btn.addEventListener('click', () => openAskModal(btn.dataset.sec));
+      });
+
+      // =========================================================================
+      // Floating Ask Window & Knowledge Matching Engine
+      // =========================================================================
+      const askModal = document.getElementById('askModal');
+      const askTargetSec = document.getElementById('askTargetSec');
+      const askQuestionInput = document.getElementById('askQuestionInput');
+      const matchResults = document.getElementById('matchResults');
+      const matchCardsContainer = document.getElementById('matchCardsContainer');
+      const btnInsertToDoc = document.getElementById('btnInsertToDoc');
+      const askExtraNote = document.getElementById('askExtraNote');
+
+      function openAskModal(secId, prefillQuestion, autoMatch) {
+        if (secId) askTargetSec.value = secId;
+        else askTargetSec.value = activeSectionId;
+        if (prefillQuestion !== undefined) askQuestionInput.value = prefillQuestion;
+        askModal.classList.add('open');
+        askQuestionInput.focus();
+        if (autoMatch && askQuestionInput.value.trim()) {
+          runKnowledgeMatch();
+        }
+      }
+      function closeAskModal() {
+        askModal.classList.remove('open');
+      }
+
+      document.getElementById('fabAsk').addEventListener('click', () => {
+        if (askModal.classList.contains('open')) closeAskModal();
+        else openAskModal(activeSectionId);
+      });
+      document.getElementById('btnCloseAsk').addEventListener('click', closeAskModal);
+      document.getElementById('btnOpenAskFromNav').addEventListener('click', () => openAskModal(activeSectionId));
+      document.getElementById('btnOpenAskFromNotes').addEventListener('click', () => openAskModal(activeSectionId));
+
+      // Keyboard shortcut Cmd/Ctrl + K
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (askModal.classList.contains('open')) closeAskModal();
+          else openAskModal(activeSectionId);
+        }
+        if (e.key === 'Escape' && askModal.classList.contains('open')) {
+          closeAskModal();
+        }
+      });
+
+      // Prompt chips
+      document.querySelectorAll('.prompt-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          askQuestionInput.value = chip.dataset.q;
+          runKnowledgeMatch();
+        });
+      });
+
+      function tokenizeQuery(q) {
+        const lower = q.toLowerCase();
+        const ascii = lower.match(/[a-z0-9\-_.]+/g) || [];
+        const zh = lower.replace(/[a-z0-9\s\-_.?,，。？！：:（）()\/]+/g, '');
+        const bi = [];
+        for (let i = 0; i < zh.length - 1; i++) bi.push(zh.slice(i, i + 2));
+        return [...new Set([...ascii, ...bi, zh].filter(Boolean))];
+      }
+
+      function matchKnowledge(query) {
+        const qLower = query.toLowerCase();
+        const tokens = tokenizeQuery(query);
+        const scored = KNOWLEDGE_BASE.map(kb => {
+          let score = 0;
+          kb.tags.forEach(tag => {
+            if (qLower.includes(tag.toLowerCase())) score += 12;
+          });
+          const haystack = (kb.title + ' ' + kb.summary + ' ' + kb.body).toLowerCase();
+          tokens.forEach(tok => {
+            if (tok.length >= 2 && haystack.includes(tok)) score += (tok.length >= 4 ? 4 : 2);
+          });
+          return { kb, score };
+        }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+        return scored.slice(0, 3);
+      }
+
+      function runKnowledgeMatch() {
+        const q = askQuestionInput.value.trim();
+        if (!q) { showToast('请先输入你的问题'); return; }
+        const hits = matchKnowledge(q);
+        lastMatchedCards = hits.map(h => h.kb);
+        matchResults.style.display = 'flex';
+        btnInsertToDoc.disabled = false;
+
+        if (!hits.length) {
+          document.getElementById('matchSummaryLabel').textContent = '内置资料库暂无直接命中，已生成自定义成长卡片（可补充笔记直接入正文，或复制给 AGY 深挖）：';
+          matchCardsContainer.innerHTML = `
+            <div class="match-card">
+              <div style="font-weight:700;color:var(--text);margin-bottom:4px;">📌 自定义研究议题</div>
+              <div style="color:var(--text-secondary);">你可以先把这个问题加入当前章节正文作为研究占位，也可以点左下角「复制给 AGY 深挖」，把实测结论回填进来。</div>
+            </div>
+          `;
+          return;
+        }
+
+        document.getElementById('matchSummaryLabel').textContent = `已为你匹配到 ${hits.length} 份高相关扩展资料（默认全选写入正文）：`;
+        matchCardsContainer.innerHTML = hits.map((h, i) => `
+          <div class="match-card">
+            <div class="match-card-head">
+              <label>
+                <input type="checkbox" class="match-pick" value="${h.kb.id}" checked />
+                <span>${escapeHtml(h.kb.title)}</span>
+              </label>
+              <span class="match-score">${i === 0 ? '最相关' : '延伸资料'}</span>
+            </div>
+            <div style="color:var(--text-secondary);font-size:12.5px;">${escapeHtml(h.kb.summary)}</div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('btnMatchKnowledge').addEventListener('click', runKnowledgeMatch);
+
+      // Insert Q&A + Matched Knowledge directly into the target Section body
+      btnInsertToDoc.addEventListener('click', () => {
+        const q = askQuestionInput.value.trim();
+        if (!q) { showToast('请先输入问题'); return; }
+        const secId = askTargetSec.value;
+        const pickedIds = Array.from(document.querySelectorAll('.match-pick:checked')).map(cb => cb.value);
+        const pickedCards = KNOWLEDGE_BASE.filter(kb => pickedIds.includes(kb.id));
+        const extra = askExtraNote.value.trim();
+
+        const parts = [];
+        const refs = [];
+        if (extra) {
+          parts.push(`**我的实测与补充：**\n${extra}`);
+        }
+        pickedCards.forEach(card => {
+          parts.push(`**【匹配资料】${card.title}**\n${card.body}`);
+          (card.refs || []).forEach(r => {
+            if (!refs.some(x => x.url === r.url)) refs.push(r);
+          });
+        });
+        if (!parts.length) {
+          parts.push('待补充：已记录至正文，点击右上角「AGY 深挖」可让 Antigravity 补全实测数据与代码示例。');
+        }
+
+        const newItem = {
+          id: 'g-' + Date.now(),
+          sectionId: secId,
+          question: q,
+          content: parts.join('\n\n'),
+          refs,
+          matchedCount: pickedCards.length,
+          createdAt: new Date().toISOString()
+        };
+        state.growthItems.push(newItem);
+        saveState();
+        renderGrowthItems(newItem.id);
+
+        // Reset & close
+        askQuestionInput.value = '';
+        askExtraNote.value = '';
+        matchResults.style.display = 'none';
+        btnInsertToDoc.disabled = true;
+        closeAskModal();
+        showToast('🌱 已将问题与匹配资料写入正文！');
+      });
+
+      document.getElementById('btnCopyAgyPrompt').addEventListener('click', () => {
+        const q = askQuestionInput.value.trim();
+        if (!q) { showToast('请先输入问题'); return; }
+        const secTitle = getSectionTitle(askTargetSec.value);
+        const prompt = `针对 punmicrogroup.com（最小化 WordPress + 最大化 Antigravity 架构），我在手册「${secTitle}」产生了以下问题，请结合本机工具/MCP 给出实测级解答，并把结果更新进 kkfy088.github.io/agy-seo-vibe-guide/index.html：\n\n${q}`;
+        navigator.clipboard.writeText(prompt).then(() => showToast('已复制提问 Prompt，可直接发给 Antigravity'));
+      });
+
+      // Draggable Ask Modal Header (Desktop)
+      (function makeDraggable() {
+        const head = document.getElementById('askModalHead');
+        let dragging = false, startX = 0, startY = 0, origRight = 0, origBottom = 0;
+        head.addEventListener('mousedown', (e) => {
+          if (e.target.closest('button')) return;
+          dragging = true;
+          startX = e.clientX; startY = e.clientY;
+          const rect = askModal.getBoundingClientRect();
+          origRight = window.innerWidth - rect.right;
+          origBottom = window.innerHeight - rect.bottom;
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          askModal.style.right = Math.max(10, origRight - dx) + 'px';
+          askModal.style.bottom = Math.max(10, origBottom - dy) + 'px';
+        });
+        window.addEventListener('mouseup', () => { dragging = false; });
+      })();
+
+      // =========================================================================
+      // ScrollSpy & Reading Progress
+      // =========================================================================
+      const sections = Array.from(document.querySelectorAll('.section-card'));
+      function setActiveSection(secId) {
+        if (!secId || secId === activeSectionId) return;
+        activeSectionId = secId;
+        document.querySelectorAll('.toc-link').forEach(a => {
+          a.classList.toggle('active', a.dataset.sec === secId);
+        });
+        document.getElementById('activeSecLabel').textContent = getSectionTitle(secId);
+        if (notesScope === 'current') renderNotes();
+      }
+
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        document.getElementById('readProgressBar').style.width = pct + '%';
+
+        let current = sections[0]?.id || 'sec-0';
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 120) current = sec.id;
+        }
+        setActiveSection(current);
+      }, { passive: true });
+
+      // Mobile nav drawer
+      document.getElementById('btnToggleNav').addEventListener('click', () => {
+        document.body.classList.toggle('nav-open-mobile');
+      });
+      document.querySelectorAll('.toc-link').forEach(a => {
+        a.addEventListener('click', () => document.body.classList.remove('nav-open-mobile'));
+      });
+
+      // =========================================================================
+      // View Filter & Global Search
+      // =========================================================================
+      function applyViewFilter() {
+        document.querySelectorAll('.section-card').forEach(sec => {
+          if (currentFilter === 'all') {
+            sec.style.display = '';
+          } else if (currentFilter === 'growth-only') {
+            const hasGrowth = sec.querySelectorAll('.growth-block').length > 0;
+            sec.style.display = hasGrowth ? '' : 'none';
+          }
+        });
+      }
+
+      document.querySelectorAll('.filter-chip[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-chip[data-filter]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          if (currentFilter === 'growth-only' && !state.growthItems.length) {
+            showToast('还没有插入正文的问题，点右下角「提问」试试！');
+          }
+          applyViewFilter();
+        });
+      });
+
+      const searchInput = document.getElementById('globalSearch');
+      const btnSearchClear = document.getElementById('btnSearchClear');
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        btnSearchClear.style.display = q ? 'block' : 'none';
+        sections.forEach(sec => {
+          if (!q) {
+            sec.style.display = '';
+          } else {
+            sec.style.display = sec.textContent.toLowerCase().includes(q) ? '' : 'none';
+          }
+        });
+      });
+      btnSearchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        btnSearchClear.style.display = 'none';
+        applyViewFilter();
+      });
+
+      // =========================================================================
+      // Export Grown HTML (Self-Contained) & Export Markdown / AGY Sync Pack
+      // =========================================================================
+      document.getElementById('btnExportGrowthHtml').addEventListener('click', () => {
+        const clone = document.documentElement.cloneNode(true);
+        // Clean transient UI states in exported file
+        const seedScript = clone.querySelector('#seed-state-script');
+        if (seedScript) {
+          seedScript.textContent = `\n    window.__SEED_STATE__ = ${JSON.stringify(state)};\n  `;
+        }
+        const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('💾 已导出成长版 index.html（含全部正文问答、备注与打卡进度）');
+      });
+
+      document.getElementById('btnExportNotesMd').addEventListener('click', () => {
+        const lines = ['# punmicrogroup.com 学习备注与成长问答导出\n'];
+        lines.push('## 一、个人备注\n');
+        state.notes.forEach(n => {
+          lines.push(`- [${n.done ? 'x' : ' '}] **(${n.tag} · ${getSectionTitle(n.sectionId)})** ${n.text}`);
+        });
+        lines.push('\n## 二、已融入正文的提问与扩展资料\n');
+        state.growthItems.forEach(g => {
+          lines.push(`### Q: ${g.question}\n*章节：${getSectionTitle(g.sectionId)}*\n\n${g.content}\n`);
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'punmicro-agy-seo-notes.md';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('已导出 Markdown 备份');
+      });
+
+      document.getElementById('btnCopyAgyPack').addEventListener('click', () => {
+        const lines = [
+          '这是我在《Antigravity × SEO × Vibe 实战台》阅读 punmicrogroup.com 手册时积累的最新备注与提问，请帮我逐条深挖并把更新同步回 kkfy088.github.io/agy-seo-vibe-guide/index.html：\n'
+        ];
+        if (state.notes.length) {
+          lines.push('【个人备注】');
+          state.notes.forEach((n, i) => lines.push(`${i + 1}. [${n.tag} / ${getSectionTitle(n.sectionId)}] ${n.text}`));
+          lines.push('');
+        }
+        if (state.growthItems.length) {
+          lines.push('【已插入正文的提问】');
+          state.growthItems.forEach((g, i) => lines.push(`${i + 1}. (${getSectionTitle(g.sectionId)}) ${g.question}`));
+        }
+        navigator.clipboard.writeText(lines.join('\n')).then(() => {
+          showToast('📋 已复制同步包，直接粘贴发给 Antigravity 即可');
+        });
+      });
+
+      // Initial render
+      renderGrowthItems();
+      renderNotes();
+      updateStats();
+    })();
+  </script>
+</body>
+</html>
