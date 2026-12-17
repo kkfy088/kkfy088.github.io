@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>厌氧工作站、厌氧罐和手套箱的成本比较 | PUNMICRO</title><style>
+:root{--ink:#18364d;--action:#2f5c83;--rule:#d9e3eb;--muted:#506777;--pale:#f1f6fa}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{font:16px/1.62 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:white;color:var(--ink);margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+::selection{background:#d6e8f6;color:var(--ink)}
+a{color:var(--action);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#103554;text-decoration:underline}
+:focus-visible{outline:3px solid #1973ad;outline-offset:4px}
+header{border-bottom:1px solid var(--rule)}
+main,.bar{width:min(1170px,92%);margin:auto}
+.bar,.actions,.filters,.lead,nav,.source{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bar{justify-content:space-between}
+strong.brand{font-size:19px;letter-spacing:.035em}
+nav{gap:clamp(12px,2.6vw,36px)}
+nav a{font-weight:550;padding:19px 0 16px;text-decoration:none;border-bottom:3px solid transparent;font-size:15px}
+nav [aria-current]{border-color:var(--action);color:var(--ink);font-weight:700}
+.lead,.source{justify-content:space-between}
+.lead{margin:40px 0 28px}
+h1{font-size:clamp(25px,3vw,33px);line-height:1.3;margin:0;letter-spacing:-.02em}
+p{margin:7px 0 0;color:var(--muted);font-size:14px}
+.actions,.filters,.source{font-size:14px}
+.actions a:first-child{display:inline-block;padding:8px 16px;background:var(--action);border-radius:5px;color:white;text-decoration:none}
+.actions a:first-child:hover{background:var(--ink)}
+.filters{margin:0 0 18px;gap:14px}
+label{display:flex;gap:8px;align-items:center}
+select,button{font:inherit;padding:7px 10px;min-height:39px;background:white;color:var(--ink);border:1px solid #a1b5c4;border-radius:5px;cursor:pointer}
+button{color:var(--action);border-color:transparent}
+button:hover{background:var(--pale)}
+output{margin-left:auto;color:var(--muted)}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px}
+th,td{padding:16px 13px;vertical-align:top;text-align:left;border-bottom:1px solid var(--rule)}
+th{font-size:14px;background:var(--pale);padding-block:10px;text-align:left}
+tbody tr:hover{background:#f8fbfd}
+th:first-child{width:13%}
+.refresh th:nth-child(2){width:27%}
+.refresh th:nth-child(3){width:30%}
+.articles th:nth-child(2){width:31%}
+.articles th:nth-child(3){width:33%}
+.series,.path{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.55}
+.subject{font-weight:650}
+.number{font-size:14px;white-space:nowrap;text-align:right}
+th.number{white-space:normal}
+.term{display:block;font-size:14px;margin-bottom:6px}
+.stat{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:14px}
+.stat b{color:var(--ink);font-weight:600}
+details{margin:32px 0 0}
+summary{padding:14px 0;cursor:pointer;font-size:20px;font-weight:650}
+summary:hover{color:var(--action)}
+.source{margin:0 0 20px}
+.bank th:first-child{width:39%}
+.bank th:nth-child(2){width:16%}
+.bank th:nth-child(n+3){text-align:right}
+.bank td{padding-block:10px}
+#empty{padding:32px 0;text-align:center}
+main{padding-bottom:64px}.path{overflow-wrap:anywhere}summary{font-size:18px}.stat b::after{content:" 次";font-weight:400}
+@media(max-width:900px){
+ .bar{gap:2px;padding-top:14px;flex-direction:column;align-items:start}
+ nav a{font-size:14px;padding-block:12px 10px}
+ .lead{margin:26px 0 22px;gap:14px}
+ .filters{gap:12px}
+ .list,.list tbody,.list td{display:block;width:100%}
+ .list thead{display:none}
+ .list tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);gap:8px 12px;padding:18px 0}
+ .list td{border:0;padding:0;grid-column:1/-1}
+ .list td:first-child,.series{font-size:13px;line-height:1.35;color:var(--action)}
+ .series{display:inline;margin-left:10px}
+ .subject{font-size:17px}
+ .list .number{grid-column:auto;text-align:left;font-size:15px}
+ .list .number::before{content:attr(data-label);display:block;font-size:13px;color:var(--muted)}
+ .stat{max-width:340px}
+ .source{gap:12px}
+}
+@media(max-width:660px){
+ nav{gap:12px}nav a{font-size:13px}
+ .filters{font-size:13px;gap:10px}
+ select{padding:8px 5px}
+ label{gap:5px}
+ output{margin-left:0}
+ .bank,.bank tbody{display:block}
+ .bank thead{display:none}
+ .bank tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:12px 0;border-top:1px solid var(--rule)}
+ .bank td{border:none;padding:0}
+ .bank td:first-child{grid-column:1/-1;font-weight:600}
+ .bank td:nth-child(2){grid-column:1/-1;font-size:13px;color:var(--muted)}
+ .bank .number{text-align:left}
+ .bank .number::before{content:attr(data-label);display:block;font-size:13px;color:var(--muted)}
+}
+@media print{header,.actions,.filters{display:none}main{width:100%}tr{break-inside:avoid}}
+tr:target{background:#ebf5fa;scroll-margin-top:20vh} .stat{flex-wrap:wrap}
+.tools{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.tools a{padding:3px 0;text-underline-offset:.23em}
+.actions a{white-space:normal}
+nav{column-gap:22px;row-gap:0}
+nav a{white-space:nowrap}
+@media(max-width:900px){nav{column-gap:15px}nav a{padding-block:10px 7px}.tools{margin-top:5px}.tools a{padding-block:5px}}
+@media(max-width:600px){nav{display:grid;grid-template-columns:auto auto auto;column-gap:14px}nav a{justify-self:start;font-size:13px}.bar{padding-top:10px}.brand{margin-bottom:3px}.actions{gap:12px}}
+@media print{.tools{display:none}}
+
+main{padding-bottom:55px}
+h1{font-size:29px;line-height:1.45;max-width:45ch}
+h2{font-size:20px;margin:33px 0 12px;line-height:1.48}
+.intro{font-size:17px;max-width:76ch;line-height:1.75;color:var(--ink)}
+.lead>div:first-child{flex:1;min-width:min(470px,100%)}
+.lead{align-items:flex-start;margin:34px 0 26px}
+.lead .actions{padding-top:3px}
+.blank{display:flex;gap:22px;max-width:820px;margin-top:13px}
+.blank span{flex:1;display:block;border-bottom:1px solid #95a9b7;padding-bottom:6px;color:var(--muted);font-size:14px}
+ol,ul{margin:0;padding:0 0 0 1.3em}
+li{margin:6px 0}li::marker{color:var(--action)}
+ol.sources{list-style:decimal;margin-top:8px}
+.sources li{font-size:15px;padding:11px 0 12px 4px;scroll-margin-top:20px;border-bottom:1px solid var(--rule)}
+.sources li:target{background:#e8f4fa}
+.sources p{font-size:14px;margin:3px 0 0}
+.cite{font-size:13px;white-space:nowrap;margin-left:5px}
+.matrix th:first-child{width:18%}
+.matrix th:nth-child(2){width:43%}
+.matrix tr th[scope="row"]{background:transparent;font-size:15px;padding-top:15px}
+.matrix tr th small{display:block;font-size:13px;font-weight:450;color:var(--muted);margin-top:6px}
+.matrix td{line-height:1.78}
+.matrix td:last-child{color:#124e53}
+.catalog th:first-child{width:14%}
+.catalog th:nth-child(2){width:15%}
+.catalog th:last-child{width:19%}
+.catalog a[download]{white-space:nowrap}
+.catalog td{vertical-align:middle}
+.jump{margin:36px 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+.jump a{padding:6px 0}
+.archive{background:#f1f2f4;--ink:#2c3841;--muted:#4c5962;--rule:#cdd3d8;--action:#344f66;--pale:#dfe3e7}
+.archive header{background:#e8ebee}.archive .catalog th:first-child{width:16%}.archive .catalog th:nth-child(2){width:auto}
+.snapshots{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:10px;font-size:15px}
+@media(max-width:720px){
+ h1{font-size:23px}.lead{margin:22px 0;gap:12px}h2{font-size:18px;margin-top:26px}
+ .intro{font-size:16px}.matrix,.catalog,.matrix tbody,.catalog tbody{display:block}
+ .matrix thead,.catalog thead{display:none}
+ .matrix tr,.catalog tr{display:block;border-top:1px solid var(--rule);padding:14px 0}
+ .matrix td,.matrix tr th[scope="row"],.catalog td{display:block;padding:0;width:auto;border:0}
+ .matrix tr th[scope="row"]{font-size:17px}.matrix tr th small{margin-left:12px;display:inline}
+ .matrix td{margin-top:12px}.matrix td:before{content:attr(data-label);display:block;color:var(--muted);font-size:13px;margin-bottom:3px}
+ .catalog tr{display:grid;grid-template-columns:auto 1fr;gap:5px 14px}
+ .catalog td{font-size:13px;color:var(--muted)}
+ .catalog td:nth-last-child(2){font-size:16px;grid-column:1/-1;color:var(--ink)}
+ .catalog td:last-child{grid-column:1/-1;font-size:14px;padding:5px 0 0}
+ .blank{gap:14px}.jump{gap:10px}
+}
+@media print{.jump,.blank{display:none}.sources li{break-inside:avoid}.archive{background:white}h2{break-after:avoid}}
+</style></head>
+<body><header><div class="bar"><strong class="brand">PUNMICRO</strong><nav aria-label="内容规划"><a href="../../">八周总表</a><a href="../../v7-1/">V7.1 旧页更新</a><a href="../../v7-2/">V7.2 新文排期</a><a href="../../v7-2/templates/">写作模板</a><a href="../../archive/">历史归档</a></nav></div></header><main id="top"><div class="lead"><div><h1>厌氧工作站、厌氧罐和手套箱的成本比较</h1><p>第1周 · IPAN · <span lang="en">anaerobic glove box</span></p></div>
+    <div class="actions"><a href="PM72-03-IPAN.xlsx" download>下载 Excel 填写</a><a href="../#item-2-3">查看选题依据</a></div></div>
+    <h2>写作意图</h2><p class="intro">帮采购人判断手上已有的设备能否继续用，以及三种报价在几年后会差在哪些费用。</p>
+    <h2>三个关键特性</h2><p class="intro">环境模拟有多逼真？哪些防护性能可与安全柜对照？实际工作时各处气体是否均一？</p>
+    <div class="blank"><span>特性一</span><span>特性二</span><span>特性三</span></div>
+    <h2>可选写法</h2><ul><li>从三张报价单找漏项</li><li>从第一年与后续年份的支出讲起</li><li>从一次采购复盘谈预算变化</li></ul>
+    <h2>段落参考与写作建议</h2>
+    <table class="matrix" aria-label="提纲"><thead><tr><th>段落主题</th><th>参考内容</th><th>建议写作内容</th></tr></thead><tbody><tr><th scope="row">同名设备包含什么<small>用户意图</small></th><td data-label="参考内容">Oxoid 按 2.5 升单罐报价，Coy 有刚性手套箱，BACTRON300 则含内置培养箱。三张报价单覆盖的功能不同。<a href="#ref-1" class="cite" aria-label="参考资料 1">[1]</a><a href="#ref-3" class="cite" aria-label="参考资料 3">[3]</a><a href="#ref-4" class="cite" aria-label="参考资料 4">[4]</a></td><td data-label="建议写作内容">客户口中的“手套箱”具体指哪种配置？能否画出各自报价包含的设备，先帮他排除重复采购？</td></tr><tr><th scope="row">已有设备值多少钱<small>补空白</small></th><td data-label="参考内容">Whitley 的十年模型为罐方案另购两台培养箱，共 6,562.13 英镑。已有闲置设备的机构不一定会发生这笔支出。<a href="#ref-2" class="cite" aria-label="参考资料 2">[2]</a><a href="#ref-3" class="cite" aria-label="参考资料 3">[3]</a></td><td data-label="建议写作内容">能否分别给新建项目和已有设备的客户算一笔账？哪些现有资产最容易被忽略？</td></tr><tr><th scope="row">“无需另购附件”涵盖哪些费用<small>做得更好</small></th><td data-label="参考内容">Plas Labs 对 857 系列写明无需额外附件，并列出 857 和 857-Exp 两种型号。这句话只谈附件，运费、现场服务和延保仍需看报价条款。<a href="#ref-6" class="cite" aria-label="参考资料 6">[6]</a></td><td data-label="建议写作内容">一笔真实订单中，客户以为已经包含、最后仍要单独付费的是什么？能否把报价承诺写成一张逐项核对的清单？</td></tr><tr><th scope="row">时间拉长后谁更贵<small>做得更好</small></th><td data-label="参考内容">Whitley 2022 年英国模型把 A35 购置费列为 28,190 英镑，另列九年维保费 24,003 英镑。两笔支出时间不同。<a href="#ref-2" class="cite" aria-label="参考资料 2">[2]</a></td><td data-label="建议写作内容">磐麦能否提供按年份拆分的真实服务账单？如果只看首年，客户最容易误判哪一项？</td></tr><tr><th scope="row">最容易漏掉的选配<small>补空白</small></th><td data-label="参考内容">BACTRON300 明示一套配件另售，A35 把监测、数据下载列为可选。两台主机即使同价，交付清单也可能不同。<a href="#ref-3" class="cite" aria-label="参考资料 3">[3]</a><a href="#ref-5" class="cite" aria-label="参考资料 5">[5]</a></td><td data-label="建议写作内容">能否展示一张隐去客户信息的报价，把必购、按需选配、后续服务分开？</td></tr><tr><th scope="row">哪些数字值得复算<small>做得更好</small></th><td data-label="参考内容">这份模型第 2 页的一笔租金按每年 101.40 英镑计算，十年应为 1,014 英镑，表列 885 英镑。预算需要先核实这项差额。<a href="#ref-2" class="cite" aria-label="参考资料 2">[2]</a></td><td data-label="建议写作内容">可否把数量、单价、币种和日期做成可修改的预算表，让采购人替换为本地报价？</td></tr><tr><th scope="row">验证成本也有归属<small>产品特性</small></th><td data-label="参考内容">A35 把监测系统列入选配。采购若还需要工作区气体均一性的独立报告，报价清单本身无法回答是否包含。<a href="#ref-5" class="cite" aria-label="参考资料 5">[5]</a></td><td data-label="建议写作内容">IPAN 有哪些随设备交付的检测文件？哪些需要另行委托或付费？</td></tr><tr><th scope="row">预算转折点<small>换个思路</small></th><td data-label="参考内容">Whitley 用固定业务量推算十年费用。Oxoid 与 Sheldon 则按具体产品询价，同一模型无法代表各地的实际成交价。<a href="#ref-1" class="cite" aria-label="参考资料 1">[1]</a><a href="#ref-2" class="cite" aria-label="参考资料 2">[2]</a><a href="#ref-3" class="cite" aria-label="参考资料 3">[3]</a></td><td data-label="建议写作内容">可否展示预算排序改变的两个真实案例？让客户看到什么情况下保留现有设备更合算。</td></tr></tbody></table>
+    <h2>参考资料</h2><ol class="sources"><li id="ref-1"><a href="https://www.thermofisher.com/order/catalog/product/AG0025A" target="_blank" rel="noopener noreferrer">Thermo Fisher Scientific · Oxoid AnaeroJar 2.5L</a><p>AG0025A 按单罐询价，页面列明罐体与盖。</p></li><li id="ref-2"><a href="https://www.dwscientific.com/storage/app/media/legacy/assets/product-pdfs/ma13-cost-comparison-whitley-anaerobic-workstation-v-anaerobic-jars-8.pdf" target="_blank" rel="noopener noreferrer">Don Whitley Scientific · MA13 · A35 与厌氧罐成本比较，第 8 版</a><p>2022 年英国十年费用示例，购置与维保分列。租金分项与单价乘积存在出入。</p></li><li id="ref-3"><a href="https://www.sheldonmanufacturing.com/bactron-products/productid/BAA30023" target="_blank" rel="noopener noreferrer">Sheldon Manufacturing · BACTRON300 · BAA30023</a><p>内置培养箱、可选配件和不含在主机价内的套件分列。</p></li><li id="ref-4"><a href="https://coylab.com/coy-products/anaerobic-chamber-rigid/" target="_blank" rel="noopener noreferrer">Coy Laboratory Products · Rigid Anaerobic Chambers</a><p>刚性聚合物手套箱也定位于入门采购，配置和尺寸可定制。</p></li><li id="ref-5"><a href="https://www.dwscientific.com/whitley-anaerobic-workstations/whitley-a35-workstation" target="_blank" rel="noopener noreferrer">Don Whitley Scientific · Whitley A35 Workstation</a><p>亚克力箱体采用可拆前板，另列监测及数据下载等选配项。</p></li><li id="ref-6"><a href="https://plas-labs.com/products/glove-boxes/857-series" target="_blank" rel="noopener noreferrer">Plas Labs · Automatic Anaerobic Chamber</a><p>厂商称 857 系列无需另配附件，产品页分别列出 857 和 857-Exp。</p></li></ol>
+    <div class="jump"><a href="./">全部 16 份模板</a><a href="#top">返回顶部</a></div></main></body></html>
